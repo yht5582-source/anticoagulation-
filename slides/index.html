@@ -1,0 +1,2028 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>血液凝固機轉、抗栓藥物與跨情境臨床決策｜60 分鐘互動簡報 v3.1</title>
+<style>
+  :root {
+    --bg: #FDFBF7;
+    --soft: #F7F4EF;
+    --surface: #FFFFFF;
+    --border: #E6DFD5;
+    --border-strong: #D2C5B4;
+    --text: #2D2522;
+    --text-2: #5C4F4A;
+    --muted: #85756E;
+
+    --amber: #C2610C;
+    --amber-bg: #FEF3E6;
+    --amber-bd: #F1C896;
+
+    --coral: #C85A44;
+    --coral-bg: #FDECE8;
+    --coral-bd: #EBB8AC;
+
+    --sage: #4F6F52;
+    --sage-bg: #ECF3EC;
+    --sage-bd: #B6CFB8;
+
+    --slate: #3D5A80;
+    --slate-bg: #EBF0F5;
+    --slate-bd: #B4C6D9;
+
+    --plum: #6B4E71;
+    --plum-bg: #F3EEF5;
+    --plum-bd: #CBBAD1;
+
+    --shadow: 0 8px 24px rgba(45, 37, 34, 0.08);
+    --radius: 12px;
+    --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; height: 100%;
+    background: var(--bg); color: var(--text);
+    font-family: var(--font); line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  body { display: flex; flex-direction: column; overflow: hidden; }
+  .num { font-variant-numeric: tabular-nums; }
+
+  /* 27-Segment Progress Bar */
+  .seg-bar {
+    display: flex; width: 100%; height: 9px;
+    background: var(--border); flex-shrink: 0; z-index: 60;
+  }
+  .seg {
+    height: 100%; border-right: 1px solid rgba(255,255,255,0.6);
+    cursor: pointer; opacity: 0.42; transition: opacity .15s, transform .15s;
+  }
+  .seg.passed { opacity: 0.85; }
+  .seg.active { opacity: 1; transform: scaleY(1.25); box-shadow: inset 0 0 0 1.5px var(--text); z-index: 2; }
+  .seg:hover { opacity: 1; }
+
+  /* Top Header Bar */
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 8px; padding: 7px 14px;
+    background: var(--surface); border-bottom: 1px solid var(--border);
+    flex-shrink: 0; z-index: 45; flex-wrap: wrap;
+  }
+  .tb-grp { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+  .app-title { font-size: 13px; font-weight: 800; color: var(--text); white-space: nowrap; }
+  .v3-badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    background: var(--amber); color: #fff;
+    font-size: 11px; font-weight: 800;
+    padding: 3px 9px; border-radius: 999px; white-space: nowrap;
+    box-shadow: 0 2px 6px rgba(194,97,12,0.22);
+  }
+  .timer-pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--soft); border: 1px solid var(--border-strong);
+    border-radius: 999px; padding: 3px 9px; font-size: 11.5px;
+  }
+  .t-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--sage); }
+  .t-dot.warn { background: var(--amber); }
+  .t-dot.over { background: var(--coral); }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+    border: 1px solid var(--border-strong); background: var(--surface); color: var(--text);
+    border-radius: 8px; padding: 5px 10px; font-size: 12px; font-weight: 700;
+    cursor: pointer; font-family: inherit; transition: all .15s; white-space: nowrap;
+  }
+  .btn:hover:not(:disabled) { background: var(--amber-bg); border-color: var(--amber); color: var(--amber); }
+  .btn:disabled { opacity: 0.42; cursor: not-allowed; }
+  .btn-amber { background: var(--amber); border-color: var(--amber); color: #fff; }
+  .btn-amber:hover:not(:disabled) { background: #A24E08; border-color: #A24E08; color: #fff; }
+  .btn-xs { padding: 3px 7px; font-size: 11px; border-radius: 6px; }
+  .btn-sm { padding: 6px 12px; font-size: 12.5px; }
+
+  /* Main Layout */
+  .shell { flex: 1; display: flex; min-height: 0; position: relative; overflow: hidden; }
+
+  /* Left Sidebar */
+  .sidebar {
+    width: 274px; flex-shrink: 0; background: var(--soft);
+    border-right: 1px solid var(--border);
+    display: flex; flex-direction: column; overflow: hidden;
+    transition: margin-left .2s ease, transform .2s ease; z-index: 40;
+  }
+  .sidebar.collapsed { margin-left: -274px; }
+  .sb-head {
+    padding: 10px; border-bottom: 1px solid var(--border);
+    background: var(--surface); display: flex; flex-direction: column; gap: 6px;
+  }
+  .sb-search {
+    width: 100%; padding: 6px 9px; border-radius: 8px;
+    border: 1px solid var(--border-strong); font-size: 12px;
+    font-family: inherit; background: var(--bg); color: var(--text);
+  }
+  .sb-list { flex: 1; overflow-y: auto; padding: 8px; display: flex; flex-direction: column; gap: 2px; }
+  .sb-ch {
+    font-size: 10.5px; font-weight: 800; color: var(--muted);
+    padding: 8px 6px 2px; letter-spacing: .03em;
+    display: flex; justify-content: space-between;
+  }
+  .sb-item {
+    display: flex; align-items: flex-start; gap: 6px; width: 100%;
+    text-align: left; border: 1px solid transparent; background: transparent;
+    color: var(--text-2); border-radius: 8px; padding: 5px 7px;
+    font-size: 11.8px; cursor: pointer; font-family: inherit;
+  }
+  .sb-item:hover { background: var(--surface); border-color: var(--border); }
+  .sb-item.active {
+    background: var(--amber-bg); border-color: var(--amber-bd);
+    color: var(--amber); font-weight: 800;
+  }
+  .sb-p { min-width: 26px; font-size: 11px; font-weight: 800; color: var(--muted); }
+  .sb-item.active .sb-p { color: var(--amber); }
+  .sb-m { margin-left: auto; font-size: 10.5px; color: var(--muted); white-space: nowrap; }
+
+  /* Stage & Slides */
+  .stage {
+    flex: 1; display: flex; align-items: center; justify-content: center;
+    padding: 12px 16px; overflow: hidden; min-width: 0;
+  }
+  .slide {
+    display: none; width: 100%; max-width: 1760px; height: 100%;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 14px; box-shadow: var(--shadow);
+    padding: 18px 24px; overflow-y: auto;
+    flex-direction: column;
+  }
+  .slide-in { display: flex; flex-direction: column; gap: 11px; width: 100%; }
+  .slide-in.is-cover { min-height: 100%; justify-content: center; }
+  .slide.active { display: flex; animation: fadeIn .16s ease; }
+  @keyframes fadeIn { from { opacity: 0.6; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Slide 22 Fullscreen Focus Mode */
+  .slide.focus-mode {
+    position: fixed !important; inset: 0 !important;
+    max-width: 100% !important; height: 100vh !important;
+    border-radius: 0 !important; z-index: 95 !important;
+    padding: 16px 24px !important; border: none !important;
+  }
+
+  .s-hdr {
+    display: flex; justify-content: space-between; align-items: flex-end; gap: 10px;
+    border-bottom: 2px solid var(--amber-bg); padding-bottom: 6px; flex-shrink: 0;
+  }
+  .s-kick { font-size: 11px; font-weight: 800; color: var(--amber); letter-spacing: .04em; }
+  .s-title { margin: 2px 0 0; font-size: clamp(18px, 1.9vw, 24px); font-weight: 900; line-height: 1.24; color: var(--text); }
+  .s-time {
+    font-size: 11px; font-weight: 800; color: var(--slate);
+    background: var(--slate-bg); border: 1px solid var(--slate-bd);
+    padding: 3px 9px; border-radius: 999px; white-space: nowrap;
+  }
+
+  /* Grids & Cards */
+  .g2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
+  .g3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .g4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; }
+  .col2 { grid-column: span 2; }
+  .row { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+
+  .card {
+    background: var(--soft); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 10px 13px;
+  }
+  .card.white { background: #fff; }
+  .card.amber { background: var(--amber-bg); border-color: var(--amber-bd); }
+  .card.coral { background: var(--coral-bg); border-color: var(--coral-bd); }
+  .card.sage { background: var(--sage-bg); border-color: var(--sage-bd); }
+  .card.slate { background: var(--slate-bg); border-color: var(--slate-bd); }
+  .card.plum { background: var(--plum-bg); border-color: var(--plum-bd); }
+  .card h3, .card h4 { margin: 0 0 4px; font-size: 14px; font-weight: 800; }
+  .card.amber h3, .card.amber h4 { color: var(--amber); }
+  .card.coral h3, .card.coral h4 { color: var(--coral); }
+  .card.sage h3, .card.sage h4 { color: var(--sage); }
+  .card.slate h3, .card.slate h4 { color: var(--slate); }
+  .card.plum h3, .card.plum h4 { color: var(--plum); }
+
+  .sm { font-size: 12.4px; }
+  .xs { font-size: 11.4px; }
+  .muted { color: var(--muted); }
+  .t2 { color: var(--text-2); }
+  ul.ul { margin: 4px 0 0 17px; padding: 0; font-size: 12.3px; }
+  ul.ul li { margin-bottom: 3px; }
+
+  .tag {
+    display: inline-block; padding: 2px 7px; border-radius: 6px;
+    font-size: 10.8px; font-weight: 800; white-space: nowrap;
+  }
+  .t-amber { background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber-bd); }
+  .t-coral { background: var(--coral-bg); color: var(--coral); border: 1px solid var(--coral-bd); }
+  .t-sage { background: var(--sage-bg); color: var(--sage); border: 1px solid var(--sage-bd); }
+  .t-slate { background: var(--slate-bg); color: var(--slate); border: 1px solid var(--slate-bd); }
+  .t-plum { background: var(--plum-bg); color: var(--plum); border: 1px solid var(--plum-bd); }
+
+  /* Tables */
+  .tbl-wrap { width: 100%; overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; background: #fff; }
+  table { width: 100%; border-collapse: collapse; font-size: 11.8px; }
+  th {
+    background: var(--soft); padding: 6px 8px; text-align: left;
+    font-weight: 800; border-bottom: 2px solid var(--border-strong);
+    position: sticky; top: 0; z-index: 1;
+  }
+  td { padding: 6px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  tr.hl-r { background: #FDF3F1; }
+  tr.hl-g { background: #F2F7F2; }
+  tr.hl-a { background: #FEF8EE; }
+
+  /* Tabs & Panels */
+  .tabs { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .tab {
+    padding: 5px 11px; border-radius: 999px;
+    border: 1px solid var(--border-strong); background: var(--soft);
+    color: var(--text-2); font-size: 12px; font-weight: 700;
+    cursor: pointer; font-family: inherit;
+  }
+  .tab.active { background: var(--amber); border-color: var(--amber); color: #fff; }
+  .tab.blue.active { background: var(--slate); border-color: var(--slate); color: #fff; }
+  .tab.red.active { background: var(--coral); border-color: var(--coral); color: #fff; }
+  .tab.green.active { background: var(--sage); border-color: var(--sage); color: #fff; }
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  /* SVG Box */
+  .svg-box {
+    background: #FFFDF9; border: 1px solid var(--border-strong);
+    border-radius: 12px; padding: 6px;
+  }
+  .svg-node { cursor: pointer; transition: filter .15s; }
+  .svg-node:hover rect, .svg-node:hover circle { filter: brightness(0.95); }
+  .svg-node.sel rect, .svg-node.sel circle { stroke: #C2610C !important; stroke-width: 3.5 !important; }
+  .flow-dash { stroke-dasharray: 7 5; animation: dashMove 1.1s linear infinite; }
+  @keyframes dashMove { to { stroke-dashoffset: -24; } }
+
+  /* Bottom Bar */
+  .dock {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 8px; padding: 6px 14px;
+    background: var(--surface); border-top: 1px solid var(--border-strong);
+    flex-shrink: 0; z-index: 45; flex-wrap: wrap;
+  }
+  .dock-grp { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+  .ch-pill {
+    font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 999px;
+    border: 1px solid var(--border-strong); background: var(--soft); color: var(--text-2);
+    cursor: pointer; font-family: inherit;
+  }
+  .ch-pill:hover { border-color: var(--amber); color: var(--amber); }
+  .ch-pill.active { background: var(--text); border-color: var(--text); color: #fff; }
+  .dock-sel, .dock-inp {
+    padding: 4px 7px; border-radius: 7px; border: 1px solid var(--border-strong);
+    background: #fff; color: var(--text); font-size: 12px; font-family: inherit;
+  }
+  .dock-sel { max-width: 210px; }
+  .dock-inp { width: 52px; text-align: center; }
+
+  /* Form controls */
+  input[type="number"], select {
+    padding: 4px 7px; border-radius: 7px; border: 1px solid var(--border-strong);
+    font-size: 12px; font-family: inherit; background: #fff; color: var(--text);
+  }
+  label.opt {
+    display: inline-flex; align-items: center; gap: 5px; font-size: 11.6px;
+    background: #fff; border: 1px solid var(--border); padding: 4px 8px;
+    border-radius: 7px; cursor: pointer;
+  }
+  label.opt:hover { border-color: var(--amber); }
+  label.opt input { margin: 0; accent-color: var(--amber); }
+
+  /* Flip Cards */
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 8px; }
+  .flip-card {
+    border: 1px solid var(--border-strong); border-radius: 10px; background: #fff;
+    cursor: pointer; overflow: hidden;
+  }
+  .flip-q {
+    padding: 8px 10px; background: var(--soft); font-size: 12px; font-weight: 700;
+    display: flex; justify-content: space-between; align-items: center; gap: 6px;
+  }
+  .flip-a {
+    display: none; padding: 8px 10px; font-size: 11.6px;
+    border-top: 1px dashed var(--border-strong); line-height: 1.5;
+  }
+  .flip-card.open .flip-a { display: block; }
+
+  /* Speaker Notes Drawer */
+  .notes {
+    position: fixed; left: 0; right: 0; bottom: var(--dock-h, 48px); max-height: 195px;
+    background: #2D2522; color: #FDFBF7; padding: 11px 22px; overflow-y: auto;
+    display: none; z-index: 55; border-top: 3px solid var(--amber);
+    box-shadow: 0 -8px 24px rgba(0,0,0,0.2);
+  }
+  .notes.open { display: block; }
+
+  /* Overview Modal */
+  .modal {
+    position: fixed; inset: 0; background: rgba(45,37,34,0.55);
+    display: none; align-items: center; justify-content: center;
+    padding: 18px; z-index: 90;
+  }
+  .modal.open { display: flex; }
+  .modal-box {
+    background: var(--bg); border-radius: 14px; width: 100%; max-width: 1140px;
+    max-height: 86vh; display: flex; flex-direction: column; overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.28);
+  }
+  .modal-hdr {
+    padding: 11px 16px; background: var(--soft); border-bottom: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+  }
+  .ov-grid {
+    padding: 14px 16px; overflow-y: auto;
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 9px;
+  }
+  .ov-tile {
+    border: 1px solid var(--border-strong); border-radius: 10px; background: #fff;
+    padding: 8px 10px; text-align: left; cursor: pointer; font-family: inherit;
+  }
+  .ov-tile:hover, .ov-tile.current { border-color: var(--amber); background: var(--amber-bg); }
+
+  /* Cover Hero */
+  .cover {
+    height: 100%; display: flex; flex-direction: column; justify-content: center;
+    padding: 18px 12px;
+    background: radial-gradient(circle at 92% 16%, #FEF3E6 0%, rgba(255,255,255,0) 42%),
+                radial-gradient(circle at 6% 88%, #ECF3EC 0%, rgba(255,255,255,0) 40%);
+    border-radius: 12px;
+  }
+
+  /* Slide 22 3-in-1 Dashboard Styles */
+  .dash-2 { display: grid; grid-template-columns: 1.05fr 1.25fr; gap: 12px; align-items: start; }
+  .score-big { font-size: 30px; font-weight: 900; line-height: 1.05; }
+  .stk-bar {
+    display: flex; height: 22px; width: 100%; border-radius: 7px;
+    overflow: hidden; border: 1px solid var(--border-strong); background: var(--soft);
+  }
+  .stk-seg {
+    height: 100%; display: flex; align-items: center; justify-content: center;
+    color: #fff; font-size: 10.5px; font-weight: 800; white-space: nowrap; overflow: hidden;
+  }
+  .toast {
+    position: fixed; bottom: 60px; left: 50%; transform: translateX(-50%);
+    background: var(--text); color: #fff; padding: 7px 16px; border-radius: 999px;
+    font-size: 12px; font-weight: 700; display: none; z-index: 120;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.22);
+  }
+  .toast.show { display: block; }
+
+  /* Responsive */
+  @media screen and (max-width: 1060px) {
+    .sidebar {
+      position: absolute; top: 0; bottom: 0; left: 0;
+      margin-left: 0; transform: translateX(-105%);
+      box-shadow: 4px 0 20px rgba(0,0,0,0.16);
+    }
+    .sidebar.mobile-open { transform: translateX(0); }
+    .sidebar.collapsed { transform: translateX(-105%); margin-left: 0; }
+    .g2, .g3, .g4, .dash-2 { grid-template-columns: 1fr; }
+    .col2 { grid-column: span 1; }
+    .ch-pills-wrap { display: none; }
+  }
+
+  @media screen and (max-width: 700px) {
+    .topbar .v3-badge, .topbar .btn-amber, .hide-sm, .dock-sel { display: none; }
+    .stage { padding: 6px; }
+    .slide { padding: 12px 12px; }
+    .s-hdr { flex-wrap: wrap; }
+    .tbl-wrap table { min-width: 560px; }
+    #opStrip { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+  }
+
+  /* Selected state, focus, validation */
+  [data-pick] .btn.on { background: var(--amber); border-color: var(--amber) !important; color: #fff !important; }
+  :focus-visible { outline: 2.5px solid var(--slate); outline-offset: 2px; }
+  input[aria-invalid="true"] { border-color: var(--coral); background: var(--coral-bg); }
+  .bad { color: var(--coral); font-weight: 800; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+  /* Print PDF */
+  @media print {
+    @page { size: landscape; margin: 9mm; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    html, body { display: block; overflow: visible; height: auto; background: #fff; }
+    .slide-in { zoom: 1 !important; }
+    .slide.focus-mode { position: static !important; height: auto !important; }
+    .slide:last-of-type { page-break-after: auto; margin-bottom: 0; }
+    .tbl-wrap { overflow: visible; }
+    tr, .card, .flip-card { break-inside: avoid; }
+    .seg-bar, .topbar, .sidebar, .dock, .notes, .modal, .toast { display: none !important; }
+    .shell, .stage { display: block; padding: 0; overflow: visible; }
+    .slide {
+      display: flex !important; max-width: 100%; height: auto; min-height: 0;
+      box-shadow: none; border: none; margin: 0; padding: 0; animation: none !important;
+      page-break-after: always; overflow: visible;
+    }
+    .panel { display: block !important; margin-bottom: 8px; }
+    .flip-a { display: block !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- 27-Segment Top Progress Bar -->
+<nav class="seg-bar" id="segBar" aria-label="27 頁時間進度條"></nav>
+
+<!-- Top Header Bar -->
+<header class="topbar">
+  <div class="tb-grp">
+    <button class="btn btn-xs" onclick="toggleSidebar()" title="開關左側目錄">☰ 目錄</button>
+    <span class="app-title">抗血栓治療全攻略</span>
+    <span class="v3-badge">v3.1｜三合一風險解釋升級版</span>
+    <button class="btn btn-xs btn-amber" onclick="goSlide(21)">🧮 直達三合一風險計算器 (P.22)</button>
+  </div>
+  <div class="tb-grp">
+    <div class="timer-pill num" title="按 T 啟動或暫停計時">
+      <span class="t-dot" id="tDot"></span>
+      <span id="tTxt">00:00 / 60:00</span>
+      <span class="xs muted" id="tDiff">目標 01:00</span>
+      <button class="btn btn-xs" id="tBtn" onclick="toggleTimer()">開始</button>
+      <button class="btn btn-xs" onclick="resetTimer()">重置</button>
+    </div>
+    <button class="btn btn-xs" onclick="toggleOverview(true)">總覽 (G)</button>
+    <button class="btn btn-xs" onclick="toggleNotes()">講者備忘 (S)</button>
+    <button class="btn btn-xs" onclick="setScale(-0.1)" title="縮小投影片文字 (-)" aria-label="縮小文字">A−</button>
+    <button class="btn btn-xs" onclick="setScale(0.1)" title="放大投影片文字 (+)" aria-label="放大文字">A＋</button>
+    <button class="btn btn-xs hide-sm" onclick="toggleFull()">全螢幕 (F)</button>
+    <button class="btn btn-xs hide-sm" onclick="window.print()">列印 PDF</button>
+  </div>
+</header>
+
+<div class="shell">
+  <!-- Collapsible Left TOC Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sb-head">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong class="sm">隨時跳轉目錄（27 頁 / 60 分）</strong>
+        <button class="btn btn-xs" onclick="toggleSidebar()">收合</button>
+      </div>
+      <input class="sb-search" id="sbSearch" type="text" placeholder="搜尋標題、章節或關鍵字..." oninput="renderSidebar()" />
+    </div>
+    <div class="sb-list" id="sbList"></div>
+  </aside>
+
+  <!-- Slide Stage -->
+  <main class="stage">
+
+    <!-- ==================== P.1 封面 ==================== -->
+    <section class="slide active" data-ch="Ch1" data-chname="Ch1 導論與議程" data-color="#5C4F4A" data-title="封面：60 分鐘全攻略 v3.1" data-dur="1" data-cum="1" data-notes="歡迎各位跨專科同仁蒞臨！本場為 v3.1 全新升級版本，共 27 頁精準配置 60.0 分鐘。右上角與封面皆提供「直達三合一風險計算器 (P.22)」一鍵跳轉，並內建 4 大原生 SVG 動態機轉圖與 6+ 臨床試算工具。">
+      <div class="cover">
+        <div class="row" style="margin-bottom:10px;">
+          <span class="v3-badge" style="font-size:12.5px;padding:4px 12px;">v3.1｜三合一風險解釋升級版</span>
+          <span class="tag t-slate" style="font-size:12px;">完全離線單檔 HTML</span>
+        </div>
+        <h1 style="font-size:clamp(26px,3.5vw,44px);font-weight:900;margin:6px 0 10px;line-height:1.2;">
+          血液凝固機轉、抗栓藥物與<br>跨情境臨床決策：60 分鐘全攻略
+        </h1>
+        <p class="t2" style="font-size:clamp(14px,1.4vw,17px);max-width:860px;margin:0 0 16px;">
+          生理止血與 2025–2026 新藥法規｜大出血逆轉試算｜非心臟手術停藥與橋接｜CKD / 透析 / CRRT｜GIB / ICH 重啟｜檢驗陷阱｜AF+PCI 降階｜三合一風險解釋儀表板｜LAAO 與 4C-AF 突破性中風
+        </p>
+        <div class="row" style="margin-bottom:18px;">
+          <span class="tag t-amber">27 頁完整簡報</span>
+          <span class="tag t-slate">60 分鐘精準配置</span>
+          <span class="tag t-sage">4 大互動 SVG 機轉圖</span>
+          <span class="tag t-coral">6+ 臨床試算與檢核工具</span>
+        </div>
+        <div class="row" style="margin-bottom:16px;">
+          <button class="btn btn-amber btn-sm" style="padding:10px 20px;font-size:14px;" onclick="goSlide(1)">開始簡報 →</button>
+          <button class="btn btn-sm" style="padding:10px 20px;font-size:14px;border-color:var(--amber);color:var(--amber);background:var(--amber-bg);" onclick="goSlide(21)">🧮 直達三合一風險計算器 (P.22)</button>
+          <button class="btn btn-sm" style="padding:10px 16px;" onclick="toggleOverview(true)">⊞ 全頁總覽 (G)</button>
+        </div>
+        <div class="xs muted">快捷鍵：<code>←/→</code>、<code>PageUp/PageDown</code>（簡報筆）上下頁｜<code>+/−</code> 字級｜<code>G</code> 總覽｜<code>S</code> 講者備忘｜<code>F</code> 全螢幕｜<code>T</code> 計時｜<code>Esc</code> 關閉彈窗／專注模式</div>
+      </div>
+    </section>
+
+    <!-- ==================== P.2 議程 ==================== -->
+    <section class="slide" data-ch="Ch1" data-chname="Ch1 導論與議程" data-color="#5C4F4A" data-title="60 分鐘議程總覽與 2025–2026 更新" data-dur="1" data-cum="2" data-notes="點擊任意章節卡即可直達該章節首頁。右側列出 2025–2026 年改寫臨床實務的四大里程碑：Andexxa 撤證、Asundexian 核准、CLOSURE-AF / CHAMPION-AF 數據與 2026 APHRS 指引。">
+      <div class="s-hdr">
+        <div><div class="s-kick">CH1・AGENDA (2 MIN)</div><h2 class="s-title">60 分鐘議程總覽與 2025–2026 關鍵更新預告</h2></div>
+        <span class="s-time num">1 min（累計 02:00）</span>
+      </div>
+      <div class="g3">
+        <div class="col2 g2" style="gap:8px;">
+          <div class="card amber" role="button" tabindex="0" style="cursor:pointer;" onclick="goSlide(2)"><h4>Ch2 生理止血、藥物與纖溶 (12m)</h4><div class="xs muted">P.3–7｜3 大互動 SVG 機轉圖・新藥進展</div></div>
+          <div class="card coral" role="button" tabindex="0" style="cursor:pointer;" onclick="goSlide(7)"><h4>Ch3 危及生命大出血逆轉 (7m)</h4><div class="xs muted">P.8–10｜4 階段流程・逆轉劑量試算器</div></div>
+          <div class="card slate" role="button" tabindex="0" style="cursor:pointer;" onclick="goSlide(10)"><h4>Ch4 非心臟手術停藥與橋接 (6m)</h4><div class="xs muted">P.11–13｜互動停藥日曆條・ASRA/DES</div></div>
+          <div class="card slate" role="button" tabindex="0" style="cursor:pointer;" onclick="goSlide(13)"><h4>Ch5 CKD、透析與 CRRT (7m)</h4><div class="xs muted">P.14–16｜CG CrCl・RCA 中毒換算器</div></div>
+          <div class="card coral" role="button" tabindex="0" style="cursor:pointer;" onclick="goSlide(16)"><h4>Ch6 大出血穩定後重啟矩陣 (5m)</h4><div class="xs muted">P.17–18｜GIB（天）vs ICH（週）</div></div>
+          <div class="card slate" role="button" tabindex="0" style="cursor:pointer;" onclick="goSlide(18)"><h4>Ch7 凝血檢驗判讀陷阱 (5m)</h4><div class="xs muted">P.19–20｜7 大床邊誤判翻牌演練</div></div>
+          <div class="card sage" role="button" tabindex="0" style="cursor:pointer;" onclick="goSlide(20)"><h4>Ch8 AF+PCI、三合一風險與 LAAO (12m)</h4><div class="xs muted">P.21–25｜動態降階・<strong>v3.1 風險計算器</strong>・SVG#4</div></div>
+          <div class="card amber" role="button" tabindex="0" style="cursor:pointer;" onclick="goSlide(25)"><h4>Ch9 突破性中風與總結 (4m)</h4><div class="xs muted">P.26–27｜4C-AF 檢核・Take-Home</div></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <div class="card coral xs"><span class="tag t-coral">2025-12-23 FDA</span><h4 style="margin-top:4px;">Andexxa 撤證</h4>ANNEXA-I 血栓率 14.6% vs 6.9%；2025/12 美國停售並撤證（聯邦公報 2026/12/04 公告），現行 FXa 標準為 <strong>4F-PCC</strong>。</div>
+          <div class="card plum xs"><span class="tag t-plum">2026-11 FDA</span><h4 style="margin-top:4px;">Asundexian (FXIa)</h4>OCEANIC-STROKE 降非心因中風 6.2% vs 8.4%。<strong>未核准用於 AF！</strong></div>
+          <div class="card white xs" style="border-color:var(--border-strong);"><span class="tag t-slate">2026 NEJM</span><h4 style="margin-top:4px;">CLOSURE-AF &amp; CHAMPION-AF</h4>CLOSURE-AF 未達非劣效；CHAMPION-AF 缺血中風 3.2% vs 2.0%（3 年）、DRT 4.8%。</div>
+          <div class="card sage xs"><span class="tag t-sage">2026 APHRS</span><h4 style="margin-top:4px;">亞太 AF 指引</h4>維持保留性別之 <strong>CHA₂DS₂-VASc</strong>（Class I, A）。</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== P.3 SVG #1 凝血級聯 ==================== -->
+    <section class="slide" data-ch="Ch2" data-chname="Ch2 止血、藥物與纖溶" data-color="#C2610C" data-title="SVG #1：凝血級聯與抗凝藥物靶點" data-dur="4" data-cum="6" data-notes="互動操作：切換「傳統瀑布 / 細胞為本 / 內生性煞車」，按「▶ 播放」演示凝血流動，點選 9 種藥物與 4 種檢驗範圍高亮 SVG 節點。">
+      <div class="s-hdr">
+        <div><div class="s-kick">CH2・INTERACTIVE SVG MECHANISM #1</div><h2 class="s-title">凝血級聯、細胞為本模型、內生性煞車與藥物/檢驗疊加</h2></div>
+        <span class="s-time num">4 min（累計 06:00）</span>
+      </div>
+      <div class="row" style="justify-content:space-between;">
+        <div class="tabs">
+          <button class="tab active" onclick="setCoagTab('cascade',this)">傳統瀑布模型 (對應 PT/aPTT)</button>
+          <button class="tab" onclick="setCoagTab('cell',this)">細胞為本模型 (啟動/放大/擴增)</button>
+          <button class="tab green" onclick="setCoagTab('brake',this)">內生性煞車 (AT-III / PC-PS / TFPI)</button>
+        </div>
+        <div class="row">
+          <button class="btn btn-xs btn-amber" onclick="playCoag()">▶ 播放</button>
+          <button class="btn btn-xs" onclick="resetCoag()">重置</button>
+        </div>
+      </div>
+      <div class="g3">
+        <div class="col2 svg-box"><svg id="coagSvg" viewBox="0 0 760 275" width="100%" style="height:auto;max-height:265px;display:block;"></svg></div>
+        <div class="card amber" id="coagInfo">
+          <span class="tag t-amber" id="ciTag">點選藥物或檢驗</span>
+          <h3 id="ciTitle" style="margin-top:6px;">凝血靶點總覽</h3>
+          <p class="xs" id="ciDesc">傳統瀑布對應 PT/aPTT；真實體內為細胞為本模型（啟動 → 放大 → 擴增期凝血酶爆發）。</p>
+          <div class="card white xs" id="ciMeta" style="margin-top:6px;">點選下方 9 種抗凝藥物或 4 種檢驗按鈕，即時高亮對應 SVG 靶點。</div>
+        </div>
+      </div>
+      <div class="row" data-pick="coag">
+        <span class="xs" style="font-weight:800;color:var(--coral);">藥物：</span>
+        <button class="btn btn-xs" onclick="hlDrug('UFH')">UFH</button>
+        <button class="btn btn-xs" onclick="hlDrug('LMWH')">LMWH</button>
+        <button class="btn btn-xs" onclick="hlDrug('Fonda')">Fondaparinux</button>
+        <button class="btn btn-xs" onclick="hlDrug('Warf')">Warfarin</button>
+        <button class="btn btn-xs" onclick="hlDrug('FXa')">Apixaban/Riva/Edoxaban</button>
+        <button class="btn btn-xs" onclick="hlDrug('Dabi')">Dabigatran</button>
+        <button class="btn btn-xs" onclick="hlDrug('DTI')">Argatroban/Bivalirudin</button>
+        <button class="btn btn-xs" onclick="hlDrug('Asun')">Asundexian (FXIa)</button>
+        <button class="btn btn-xs" onclick="hlDrug('Citrate')">Citrate</button>
+      </div>
+      <div class="row" data-pick="coag">
+        <span class="xs" style="font-weight:800;color:var(--slate);">檢驗疊加：</span>
+        <button class="btn btn-xs" onclick="hlLab('PT')">PT/INR</button>
+        <button class="btn btn-xs" onclick="hlLab('aPTT')">aPTT</button>
+        <button class="btn btn-xs" onclick="hlLab('TT')">TT/dTT</button>
+        <button class="btn btn-xs" onclick="hlLab('antiXa')">anti-Xa</button>
+      </div>
+    </section>
+
+    <!-- ==================== P.4 SVG #2 初級止血 ==================== -->
+    <section class="slide" data-ch="Ch2" data-chname="Ch2 止血、藥物與纖溶" data-color="#C2610C" data-title="SVG #2：初級止血與抗血小板藥物" data-dur="2.5" data-cum="8.5" data-notes="演示初級止血 4 步驟，並可開啟「尿毒症血小板障礙 (CKD/HD)」視覺化腎病出血機轉。">
+      <div class="s-hdr">
+        <div><div class="s-kick">CH2・INTERACTIVE SVG MECHANISM #2</div><h2 class="s-title">初級止血與抗血小板藥物 ＋ 尿毒症障礙開關</h2></div>
+        <span class="s-time num">2.5 min（累計 08:30）</span>
+      </div>
+      <div class="row" style="justify-content:space-between;">
+        <div class="row" data-pick="pstep">
+          <button class="btn btn-xs on" onclick="setPltStep(1)">1 血管收縮</button>
+          <button class="btn btn-xs" onclick="setPltStep(2)">2 vWF/GP Ib 沾黏</button>
+          <button class="btn btn-xs" onclick="setPltStep(3)">3 COX-1/ADP/PAR-1 活化</button>
+          <button class="btn btn-xs" onclick="setPltStep(4)">4 GP IIb/IIIa 凝集</button>
+        </div>
+        <label class="opt" style="border-color:var(--coral);background:var(--coral-bg);color:var(--coral);font-weight:800;">
+          <input type="checkbox" id="uremiaChk" onchange="renderPltSvg()"> 尿毒症血小板障礙 (CKD/HD)
+        </label>
+      </div>
+      <div class="g3">
+        <div class="col2 svg-box"><svg id="pltSvg" viewBox="0 0 760 270" width="100%" style="height:auto;max-height:260px;display:block;"></svg></div>
+        <div class="card amber">
+          <span class="tag t-amber" id="piTag">4 步驟演示</span>
+          <h3 id="piTitle" style="margin-top:6px;">初級止血機轉</h3>
+          <p class="xs" id="piDesc">點擊上方步驟按鈕演示血小板栓子形成，或點擊下方抗血小板藥物高亮受體靶點。</p>
+        </div>
+      </div>
+      <div class="row" data-pick="pdrug">
+        <span class="xs" style="font-weight:800;color:var(--amber);">抗血小板藥物：</span>
+        <button class="btn btn-xs" onclick="hlPlt('Asp')">Aspirin</button>
+        <button class="btn btn-xs" onclick="hlPlt('Clop')">Clopidogrel</button>
+        <button class="btn btn-xs" onclick="hlPlt('Pras')">Prasugrel</button>
+        <button class="btn btn-xs" onclick="hlPlt('Tica')">Ticagrelor</button>
+        <button class="btn btn-xs" onclick="hlPlt('Cang')">Cangrelor</button>
+        <button class="btn btn-xs" onclick="hlPlt('GP')">Tirofiban/Eptifibatide</button>
+        <button class="btn btn-xs" onclick="hlPlt('PDE')">Cilostazol/Dipyridamole</button>
+        <button class="btn btn-xs" onclick="hlPlt('PAR1')">Vorapaxar</button>
+      </div>
+    </section>
+
+    <!-- ==================== P.5 抗血小板表 ==================== -->
+    <section class="slide" data-ch="Ch2" data-chname="Ch2 止血、藥物與纖溶" data-color="#C2610C" data-title="抗血小板藥物完整藥理對照表" data-dur="1.5" data-cum="10" data-notes="注意 Abciximab 已於美國等多地停產、Ticlopidine 因血液毒性罕用、Ticagrelor 的逆轉劑 bentracimab 仍在開發/審查中。">
+      <div class="s-hdr">
+        <div><div class="s-kick">CH2・ANTIPLATELET PHARMACOLOGY</div><h2 class="s-title">抗血小板藥物完整藥理對照表</h2></div>
+        <span class="s-time num">1.5 min（累計 10:00）</span>
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>藥理分類</th><th>代表藥物</th><th>作用機轉與靶點</th><th>可逆性 / 途徑</th><th>關鍵臨床特性與限制</th></tr></thead>
+          <tbody>
+            <tr><td><strong>COX-1 抑制劑</strong></td><td>Aspirin</td><td>不可逆乙醯化 COX-1，阻斷 TXA₂ 生成</td><td>不可逆 / PO</td><td>效期 7–10 天；易增 GI 出血</td></tr>
+            <tr><td><strong>Thienopyridines</strong></td><td>Clopidogrel<br>Prasugrel</td><td>前驅藥經肝活化，不可逆阻斷 ADP-P2Y₁₂</td><td>不可逆 / PO</td><td>Clop 受 <strong>CYP2C19</strong> 變異影響；Prasugrel <strong>中風/TIA 禁忌</strong>；註：<em>Ticlopidine 因血液毒性罕用</em></td></tr>
+            <tr class="hl-r"><td><strong>直接作用型 P2Y₁₂</strong></td><td>Ticagrelor<br>Cangrelor</td><td>非前驅藥，可逆結合 P2Y₁₂（Ticagrelor 為異位、非競爭性）</td><td>可逆 / PO・IV</td><td>Ticagrelor 游離藥抑新輸血小板（<strong>bentracimab</strong> 開發/審查中）；Cangrelor t½ 3–6 分</td></tr>
+            <tr><td><strong>GP IIb/IIIa</strong></td><td>Tirofiban<br>Eptifibatide</td><td>阻斷纖維蛋白原結合 GP IIb/IIIa</td><td>可逆 / IV</td><td>PCI 救援；高度腎排須調量；註：<em>Abciximab 在美等多地已停產</em></td></tr>
+            <tr><td><strong>PDE 抑制劑</strong></td><td>Cilostazol<br>Dipyridamole</td><td>抑 PDE3 升 cAMP / 抑腺苷回收</td><td>可逆 / PO</td><td>Cilostazol 用 PAD，<strong>心衰竭禁用</strong></td></tr>
+            <tr><td><strong>PAR-1 拮抗劑</strong></td><td>Vorapaxar</td><td>拮抗血小板凝血酶受體 PAR-1</td><td>可逆 / PO</td><td>加 DAPT 大出血與 ICH 顯著升高，極少用</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ==================== P.6 抗凝表 + 2025-2026 ==================== -->
+    <section class="slide" data-ch="Ch2" data-chname="Ch2 止血、藥物與纖溶" data-color="#C2610C" data-title="抗凝藥表與 2025–2026 兩大關鍵進展" data-dur="2" data-cum="12" data-notes="Andexxa 許可於 2025/12/23 撤銷，2026/12/4 是聯邦公報公告日，兩者勿混淆；Asundexian 2026/11 獲 FDA 核准於非心因性中風/TIA，未核准用於 AF。">
+      <div class="s-hdr">
+        <div><div class="s-kick">CH2・ANTICOAGULANTS & 2025–2026</div><h2 class="s-title">抗凝血藥物對照表與 2025–2026 兩大關鍵進展</h2></div>
+        <span class="s-time num">2 min（累計 12:00）</span>
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>分類</th><th>代表藥</th><th>機轉</th><th>排除 / 監測</th><th>逆轉劑</th></tr></thead>
+          <tbody>
+            <tr><td><strong>UFH</strong></td><td>Heparin</td><td>AT-III 橋接 1:1 抑 IIa/Xa</td><td>網狀內皮 / aPTT</td><td>Protamine（完全）</td></tr>
+            <tr><td><strong>LMWH</strong></td><td>Enoxaparin / Dalteparin</td><td>AT-III 優勢抑 FXa</td><td>腎排 / anti-Xa</td><td>Protamine（部分 ~60%）</td></tr>
+            <tr><td><strong>五糖類</strong></td><td>Fondaparinux</td><td>AT-III 純抑 FXa</td><td>腎排 (CrCl&lt;30 禁)</td><td>無專一 (rFVIIa 考量)</td></tr>
+            <tr><td><strong>VKA</strong></td><td>Warfarin</td><td>抑 VKORC1 (II/VII/IX/X, PC/PS)</td><td>CYP2C9 / PT-INR</td><td>Vit K₁ + 4F-PCC</td></tr>
+            <tr><td><strong>FXa DOAC</strong></td><td>Apix / Riva / Edox</td><td>直接抑游離/複合物 FXa</td><td>肝腎不等 / 免常規</td><td><strong>4F-PCC（標準）</strong></td></tr>
+            <tr><td><strong>口服 DTI</strong></td><td>Dabigatran</td><td>直接抑 IIa</td><td>~80% 腎排 / dTT</td><td><strong>Idarucizumab</strong></td></tr>
+            <tr><td><strong>IV DTI</strong></td><td>Argatroban / Bivalirudin</td><td>不依 AT-III 抑 IIa</td><td>肝 / 蛋白酶+腎 / aPTT</td><td>停滴代謝</td></tr>
+            <tr><td><strong>局部抗凝</strong></td><td>Citrate</td><td>螯合 Ca²⁺</td><td>肝代謝 / iCa</td><td>停滴 + IV 補鈣</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="g2">
+        <div class="card coral xs">
+          <span class="tag t-coral">2025-12-23 FDA 撤證</span>
+          <h4 style="margin-top:4px;">Andexxa (andexanet alfa)</h4>
+          ANNEXA-I 確認性試驗 30 天血栓栓塞 <strong>14.6% vs 6.9%</strong>；2025/12/22 美國停售，<strong>BLA 自 2025/12/23 撤銷</strong>（聯邦公報 2026/12/04 公告）。現行標準逆轉劑為 <strong>4F-PCC</strong>。
+        </div>
+        <div class="card plum xs">
+          <span class="tag t-plum">2026-11 FDA 核准</span>
+          <h4 style="margin-top:4px;">Factor XIa 抑制劑：Asundexian (Sunharbo)</h4>
+          中國 2026/10、FDA 2026/11 核准。<strong>OCEANIC-STROKE</strong> (NEJM 2026, N=12,327)：非心因中風/高危 TIA 復發 <strong>6.2% vs 8.4%</strong> (HR 0.74)，大出血 1.9% vs 1.7%，GI 2.7 vs 2.1/100 py。<strong>未核准用於 AF！</strong><br>Milvexian (LIBREXIA-STROKE 2026/12) 未達優效；Abelacimab 開發中。
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== P.7 SVG #3 纖溶模擬器 ==================== -->
+    <section class="slide" data-ch="Ch2" data-chname="Ch2 止血、藥物與纖溶" data-color="#C2610C" data-title="SVG #3：纖維蛋白溶解動態模擬器" data-dur="2" data-cum="14" data-notes="即時切換 4 種模式，比較選擇性溶栓（Alteplase / Tenecteplase）、非選擇性溶栓（Urokinase）與抗纖溶（TXA）對三項指標的影響。">
+      <div class="s-hdr">
+        <div><div class="s-kick">CH2・INTERACTIVE SVG MECHANISM #3</div><h2 class="s-title">纖維蛋白溶解動態模擬器（PAI-1 / α₂-antiplasmin / TAFI）</h2></div>
+        <span class="s-time num">2 min（累計 14:00）</span>
+      </div>
+      <div class="row" data-pick="fib">
+        <button class="btn btn-xs on" onclick="setFib('eq')">生理平衡</button>
+        <button class="btn btn-xs" onclick="setFib('tpa')">Alteplase / Tenecteplase (選擇性)</button>
+        <button class="btn btn-xs" style="border-color:var(--coral);color:var(--coral);" onclick="setFib('uro')">Urokinase (非選擇性)</button>
+        <button class="btn btn-xs" style="border-color:var(--sage);color:var(--sage);" onclick="setFib('txa')">Tranexamic acid (TXA 抗纖溶)</button>
+      </div>
+      <div class="g3">
+        <div class="col2 svg-box"><svg id="fibSvg" viewBox="0 0 740 245" width="100%" style="height:auto;max-height:240px;display:block;"></svg></div>
+        <div class="card white" style="display:flex;flex-direction:column;gap:8px;">
+          <h4 id="fibT" style="color:var(--slate);">生理平衡</h4><div class="xs muted">下列百分比為教學示意，非臨床數據</div>
+          <p class="xs" id="fibD" style="margin:0;">受 PAI-1/2、α₂-antiplasmin 與 TAFI 調控，維持血塊與血管暢通平衡。</p>
+          <div class="xs">血栓溶解速度：<strong id="fg1t" class="num">10%</strong><div style="height:9px;background:var(--border);border-radius:99px;overflow:hidden;"><div id="fg1" style="height:100%;width:10%;background:var(--amber);transition:width .4s;"></div></div></div>
+          <div class="xs">全身纖維蛋白原消耗：<strong id="fg2t" class="num">5%</strong><div style="height:9px;background:var(--border);border-radius:99px;overflow:hidden;"><div id="fg2" style="height:100%;width:5%;background:var(--slate);transition:width .4s;"></div></div></div>
+          <div class="xs">全身出血風險：<strong id="fg3t" class="num">10%</strong><div style="height:9px;background:var(--border);border-radius:99px;overflow:hidden;"><div id="fg3" style="height:100%;width:10%;background:var(--coral);transition:width .4s;"></div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== P.8 大出血 4 階段 ==================== -->
+    <section class="slide" data-ch="Ch3" data-chname="Ch3 危及生命大出血逆轉" data-color="#C85A44" data-title="危及生命大出血 4 階段標準流程" data-dur="2" data-cum="16" data-notes="強調黃金 0–15 分鐘無須等待報告即啟動復甦，以及 TXA、iCa、血小板與纖維蛋白原目標。">
+      <div class="s-hdr">
+        <div><div class="s-kick">CH3・MAJOR BLEEDING 4-STAGE PROTOCOL</div><h2 class="s-title">危及生命大出血：4 階段標準處置流程</h2></div>
+        <span class="s-time num">2 min（累計 16:00）</span>
+      </div>
+      <div class="g2">
+        <div class="card coral"><h4>1. 黃金 0–15 分復甦與機械止血</h4><ul class="ul"><li>立即停用所有抗栓藥，不等待抽血報告。</li><li>ABC、MTP 大量輸血、局部加壓/內視鏡/栓塞/外科。</li><li>目標：正常體溫、<strong>iCa ≥1.0–1.1 mmol/L</strong>、<strong>Plt &gt;50×10⁹/L</strong>（ICH &gt;100）、<strong>Fib ≥150–200 mg/dL</strong>。</li><li><strong>TXA 1 g IV over 10 min</strong>（外傷/產後/黏膜）。</li></ul></div>
+        <div class="card amber"><h4>2. 暴露時間、活性碳與檢驗</h4><ul class="ul"><li>釐清藥名、劑量、最後服藥時間、<strong>CG CrCl</strong>。</li><li>DOAC 服藥 <strong>≤2 小時</strong>可評估活性碳吸附。</li><li>抽血：CBC、PT/INR、aPTT、Fib、<strong>dTT/ECT/TT</strong>、校準 anti-FXa（PT/aPTT 正常難排除 DOAC）。</li></ul></div>
+        <div class="card slate"><h4>3. 專一逆轉或促止血給藥</h4><ul class="ul"><li>依藥物對應給予 Idarucizumab / Protamine / 4F-PCC。</li><li>Protamine 慢速 ≥10 分防低血壓/緩脈；4F-PCC 注意血栓反彈。</li></ul></div>
+        <div class="card sage"><h4>4. 複檢追蹤、IPC 與重啟規劃</h4><ul class="ul"><li>Warfarin 4F-PCC 後 <strong>15–30 分</strong>複驗 INR；UFH Protamine 後 <strong>15 分</strong>複驗 aPTT。</li><li>出血控制後先啟動 IPC 機械預防，跨科評估重啟時機。</li></ul></div>
+      </div>
+    </section>
+
+    <!-- ==================== P.9 逆轉處置總表 ==================== -->
+    <section class="slide" data-ch="Ch3" data-chname="Ch3 危及生命大出血逆轉" data-color="#C85A44" data-title="抗血小板與抗凝藥物逆轉總表" data-dur="2.5" data-cum="18.5" data-notes="提醒 PATCH 試驗警示無須手術 sICH 勿例行輸血小板；Ticagrelor 輸血小板無效。">
+      <div class="s-hdr">
+        <div><div class="s-kick">CH3・REVERSAL SUMMARY MATRIX</div><h2 class="s-title">抗血小板與抗凝血藥物逆轉處置總表</h2></div>
+        <span class="s-time num">2.5 min（累計 18:30）</span>
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>藥物</th><th>逆轉/首選處置</th><th>關鍵細節與劑量</th><th>限制 / 透析</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Aspirin / Clopidogrel</strong></td><td>無專一（評估血小板）</td><td>PATCH 警示非手術 sICH 勿例行輸血小板；急診開刀考慮 1–2 U；DDAVP 0.3 mcg/kg 輔助</td><td>HD 無效</td></tr>
+            <tr class="hl-r"><td><strong>Ticagrelor</strong></td><td>無（bentracimab 開發中）</td><td><strong>血小板輸注無效！</strong>游離藥物 24–72h 抑新血小板</td><td>HD 無效</td></tr>
+            <tr><td><strong>Cangrelor / Tirofiban</strong></td><td>停滴</td><td>Cang 60 分恢復；Tiro/Epti 停滴（無尿腎衰可 HD）</td><td>腎衰延長</td></tr>
+            <tr><td><strong>Warfarin</strong></td><td><strong>4F-PCC + Vit K₁</strong></td><td>INR 2–&lt;4: 25 / 4–6: 35 / &gt;6: 50 U/kg + Vit K₁ 5–10 mg IV</td><td>15–30 分複驗 INR</td></tr>
+            <tr><td><strong>UFH / LMWH</strong></td><td><strong>Protamine sulfate</strong></td><td>UFH 完全；LMWH 僅部分 ~60%（單次上限 50 mg ≥10 分）</td><td>防魚類/NPH 過敏</td></tr>
+            <tr class="hl-g"><td><strong>Dabigatran</strong></td><td><strong>Idarucizumab 5 g IV</strong></td><td>2×2.5 g 連續推注</td><td><strong>HD 清除 50–60%</strong></td></tr>
+            <tr class="hl-a"><td><strong>FXa DOAC</strong></td><td><strong>4F-PCC（標準）</strong></td><td>25–50 U/kg（或固定 2000 U）</td><td><strong>Andexxa 撤證</strong>；HD 無效</td></tr>
+            <tr><td><strong>Citrate (CRRT)</strong></td><td>IV 補充鈣離子</td><td>停滴並依全身 iCa 補鈣</td><td>肝衰防中毒</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ==================== P.10 逆轉劑量試算器 ==================== -->
+    <section class="slide" data-ch="Ch3" data-chname="Ch3 危及生命大出血逆轉" data-color="#C85A44" data-title="互動逆轉劑量試算器" data-dur="2.5" data-cum="21" data-notes="提供 4F-PCC (Warfarin)、Protamine (UFH)、Protamine (LMWH Enoxaparin) 三頁籤即時試算與邊界防呆。">
+      <div class="s-hdr">
+        <div><div class="s-kick">CH3・INTERACTIVE REVERSAL CALCULATOR</div><h2 class="s-title">互動式逆轉劑量試算器（含邊界檢查與安全警語）</h2></div>
+        <span class="s-time num">2.5 min（累計 21:00）</span>
+      </div>
+      <div class="tabs">
+        <button class="tab active" onclick="swTab(this,'rv-pcc','rv')">4F-PCC (Warfarin)</button>
+        <button class="tab" onclick="swTab(this,'rv-ufh','rv')">Protamine (UFH)</button>
+        <button class="tab" onclick="swTab(this,'rv-lmwh','rv')">Protamine (LMWH - Enoxaparin)</button>
+      </div>
+      <div id="rv-pcc" class="panel active card amber" data-grp="rv">
+        <div class="row" style="margin-bottom:8px;">
+          <label class="xs">體重 (25–200 kg)：<input type="number" id="pccW" value="70" min="25" max="200" style="width:76px;" oninput="calcPcc()"></label>
+          <label class="xs">INR (1.5–20)：<input type="number" id="pccI" value="5.2" step="0.1" min="1.5" max="20" style="width:76px;" oninput="calcPcc()"></label>
+          <button class="btn btn-xs" onclick="document.getElementById('pccW').value=65;document.getElementById('pccI').value=3.2;calcPcc()">範例 1 (INR 3.2)</button>
+          <button class="btn btn-xs" onclick="document.getElementById('pccW').value=85;document.getElementById('pccI').value=7.5;calcPcc()">範例 2 (INR 7.5)</button>
+        </div>
+        <div id="pccOut" class="card white sm"></div>
+      </div>
+      <div id="rv-ufh" class="panel card slate" data-grp="rv">
+        <div class="row" style="margin-bottom:8px;">
+          <label class="xs">近 2–3h 肝素總量 (U)：<input type="number" id="ufhU" value="4000" min="100" max="30000" style="width:90px;" oninput="calcUfh()"></label>
+          <label class="xs">停藥時間 (分, 0–240)：<input type="number" id="ufhM" value="45" min="0" max="240" style="width:76px;" oninput="calcUfh()"></label>
+          <button class="btn btn-xs" onclick="document.getElementById('ufhU').value=6000;document.getElementById('ufhM').value=15;calcUfh()">範例 (觸發 50 mg 上限)</button>
+        </div>
+        <div id="ufhOut" class="card white sm"></div>
+      </div>
+      <div id="rv-lmwh" class="panel card coral" data-grp="rv">
+        <div class="row" style="margin-bottom:8px;">
+          <label class="xs">末次 Enoxaparin (mg)：<input type="number" id="lmwhD" value="60" min="10" max="200" style="width:76px;" oninput="calcLmwh()"></label>
+          <label class="xs">距末次 (小時, 0–24)：<input type="number" id="lmwhH" value="6" step="0.5" min="0" max="24" style="width:76px;" oninput="calcLmwh()"></label>
+          <label class="opt"><input type="checkbox" id="lmwhRen" onchange="calcLmwh()"> 重度腎衰竭 (CrCl&lt;30)</label>
+        </div>
+        <div id="lmwhOut" class="card white sm"></div>
+      </div>
+    </section>
+
+    <!-- ==================== P.11 術前停藥日曆條 ==================== -->
+    <section class="slide" data-ch="Ch4" data-chname="Ch4 非心臟手術停藥與橋接" data-color="#3D5A80" data-title="術前停藥互動日曆條" data-dur="2.5" data-cum="23.5" data-notes="DOAC 判讀示範：中低出血風險末劑在 Day -2（停 1 個完整日曆天）；高出血風險末劑在 Day -3（停 2 天）。切換藥物、出血風險與 CrCl 會即時更新日曆條與末劑日。">
+      <div class="s-hdr">
+        <div><div class="s-kick">CH4・PRE-OP HOLD CALENDAR STRIP</div><h2 class="s-title">術前停藥互動日曆條（Day -7 至 POD +3）</h2></div>
+        <span class="s-time num">2.5 min（累計 23:30）</span>
+      </div>
+      <div class="card amber">
+        <div class="row" style="margin-bottom:10px;">
+          <label class="xs">藥物：<select id="opD" onchange="calcOp()">
+            <option value="warf">Warfarin</option><option value="fxa">Apixaban / Riva / Edoxaban</option>
+            <option value="dabi">Dabigatran</option><option value="lmwh">LMWH</option>
+            <option value="ufh">UFH IV</option><option value="fonda">Fondaparinux</option>
+            <option value="asp">Aspirin</option><option value="clop">Clopidogrel</option>
+            <option value="pras">Prasugrel</option><option value="tica">Ticagrelor</option>
+            <option value="cang">Cangrelor</option><option value="cilo">Cilostazol</option>
+          </select></label>
+          <label class="xs">出血風險：<select id="opR" onchange="calcOp()">
+            <option value="vlow">極低（拔牙/白內障）</option><option value="low">中低風險</option>
+            <option value="high" selected>高出血風險</option><option value="asra">椎管內麻醉 (ASRA)</option>
+          </select></label>
+          <label class="xs">CrCl：<select id="opC" onchange="calcOp()"><option value="hi">≥50 mL/min</option><option value="lo">&lt;50 mL/min</option></select></label>
+        </div>
+        <div id="opStrip" style="display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:4px;text-align:center;"></div>
+        <div id="opTxt" class="card white sm" style="margin-top:8px;"></div>
+      </div>
+    </section>
+
+    <!-- ==================== P.12 抗血小板停藥與 DES/ASRA ==================== -->
+    <section class="slide" data-ch="Ch4" data-chname="Ch4 非心臟手術停藥與橋接" data-color="#3D5A80" data-title="抗血小板停藥、DES 延後與 ASRA" data-dur="1.5" data-cum="25" data-notes="整理 DES 支架延後手術建議與 ASRA 椎管內麻醉較嚴格的停藥要求。">
+      <div class="s-hdr">
+        <div><div class="s-kick">CH4・ANTIPLATELET / DES / ASRA</div><h2 class="s-title">抗血小板藥物術前停藥、DES 延後與 ASRA 提醒</h2></div>
+        <span class="s-time num">1.5 min（累計 25:00）</span>
+      </div>
+      <div class="g2">
+        <div class="card amber"><h4>冠狀動脈支架 (DES) 延後原則</h4><ul class="ul"><li><strong>CCS 擇期手術：</strong>至少延後 <strong>≥3–6 個月</strong></li><li><strong>ACS 後：</strong>多延後 <strong>≥6–12 個月</strong></li><li><strong>危及生命/限時手術：</strong>跨科最低安全窗 <strong>≥1–3 個月</strong></li><li>極高風險必停口服 P2Y₁₂：專科評估 <strong>IV Cangrelor 橋接（術前停 1–6 小時）</strong></li></ul></div>
+        <div class="card coral"><h4>ASRA 第 5 版 (2025) 椎管內麻醉停藥間隔</h4><ul class="ul"><li>Clopidogrel：<strong>5–7 天</strong></li><li>Ticagrelor：<strong>5 天</strong>（2018 第 4 版為 5–7 天）</li><li>Prasugrel：<strong>7–10 天</strong></li><li>Apixaban / Rivaroxaban / Edoxaban：約 <strong>72 小時</strong></li><li>Dabigatran：CrCl ≥50 <strong>72 小時</strong>；30–49 <strong>120 小時</strong></li><li>單用 Aspirin / NSAID：<strong>不須為椎管內麻醉停藥</strong></li></ul></div>
+      </div>
+      <div class="card sage sm"><strong>Aspirin：</strong>二級預防一般手術多建議<strong>續用</strong>；惟 CNS/脊髓/後眼房/TURP 等零容忍手術須停 5–7 天。<strong>切忌以 LMWH/UFH 橋接抗血小板藥物！</strong></div>
+    </section>
+
+    <!-- ==================== P.13 橋接 Bridging ==================== -->
+    <section class="slide" data-ch="Ch4" data-chname="Ch4 非心臟手術停藥與橋接" data-color="#3D5A80" data-title="橋接抗凝 (Bridging) 分層與時程" data-dur="2" data-cum="27" data-notes="DOAC 不橋接（增加 2–3 倍出血無益）；Warfarin 僅針對高血栓風險族群考量。">
+      <div class="s-hdr">
+        <div><div class="s-kick">CH4・BRIDGE / PERIOP 2 / CHEST 2022</div><h2 class="s-title">橋接抗凝（Bridging）風險分層與標準時程表</h2></div>
+        <span class="s-time num">2 min（累計 27:00）</span>
+      </div>
+      <div class="card coral sm"><strong>黃金鐵律：DOAC 原則上「不進行橋接」</strong>（增加 2–3 倍大出血且未降血栓）；Warfarin 僅「高血栓風險」考量。</div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>層級</th><th>典型臨床情境</th><th>建議</th></tr></thead>
+          <tbody>
+            <tr class="hl-r"><td><strong>高風險</strong></td><td>機械二尖瓣、舊型主動脈瓣、近 6 月中風之機械瓣；近 3 月中風/TIA/VTE、重度血栓體質/APS</td><td><strong>考量治療劑量橋接</strong>（CrCl≥30 LMWH；&lt;30 IV UFH）</td></tr>
+            <tr><td><strong>中風險</strong></td><td>現代雙葉主動脈瓣+危因、3–12 月 VTE、中度風險 AF</td><td>多不常規橋接</td></tr>
+            <tr class="hl-g"><td><strong>低風險</strong></td><td>單純雙葉主動脈瓣、&gt;12 月單次 VTE、低～中 AF</td><td><strong>不橋接</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card white xs"><strong>標準時程：</strong>Day -5 停 Warfarin → Day -3 起 LMWH → Day -1 早半量 (≥24h)＋查 INR → Day 0 手術 → POD 1 恢復 Warfarin → 低中 24h / 高風險 48–72h 重啟 LMWH → 連續 <strong>INR ≥2.0</strong> 停橋。</div>
+    </section>
+
+    <!-- ==================== P.14 腎病陷阱 + CG CrCl ==================== -->
+    <section class="slide" data-ch="Ch5" data-chname="Ch5 CKD、透析與 CRRT" data-color="#3D5A80" data-title="腎病 3 大陷阱 ＋ CG CrCl 計算器" data-dur="2" data-cum="29" data-notes="提醒抗凝調量請使用 Cockcroft-Gault CrCl，勿直接套用報告的 eGFR。">
+      <div class="s-hdr">
+        <div><div class="s-kick">CH5・RENAL PITFALLS & CG CrCl</div><h2 class="s-title">腎臟與透析病人 3 大抗凝陷阱 ＋ Cockcroft-Gault 計算器</h2></div>
+        <span class="s-time num">2 min（累計 29:00）</span>
+      </div>
+      <div class="g3">
+        <div class="card coral"><h4>1. Calciphylaxis（鈣化防禦症）</h4><p class="xs">Warfarin 抑制 <strong>MGP</strong>，削弱抗血管鈣化保護。</p></div>
+        <div class="card slate"><h4>2. ARN（抗凝相關腎病變）</h4><p class="xs">尤其 Warfarin <strong>INR &gt;3</strong> 引發腎絲球出血與 RBC 管型阻塞。</p></div>
+        <div class="card sage"><h4>3. 肝素誘導高血鉀</h4><p class="xs">抑制醛固酮，CKD/DM 即使預防量數日也宜追蹤血鉀。</p></div>
+      </div>
+      <div class="card amber">
+        <div class="row" style="margin-bottom:6px;">
+          <strong class="sm" style="color:var(--amber);">Cockcroft-Gault CrCl (mL/min) ≠ CKD-EPI eGFR (mL/min/1.73m²)</strong>
+          <button class="btn btn-xs" onclick="document.getElementById('cgS').value='0.85';document.getElementById('cgA').value=82;document.getElementById('cgW').value=45;document.getElementById('cgC').value=1.2;calcCg()">範例: 82y 女 45kg SCr 1.2</button>
+        </div>
+        <div class="row">
+          <select id="cgS" onchange="calcCg()"><option value="0.85">女 (×0.85)</option><option value="1">男</option></select>
+          <label class="xs">年齡：<input type="number" id="cgA" value="82" min="18" max="110" style="width:62px;" oninput="calcCg()"></label>
+          <label class="xs">體重(kg)：<input type="number" id="cgW" value="45" min="20" max="180" style="width:66px;" oninput="calcCg()"></label>
+          <label class="xs">SCr：<input type="number" id="cgC" value="1.2" step="0.1" min="0.2" max="15" style="width:66px;" oninput="calcCg()"></label>
+          <div id="cgOut" class="card white sm" style="flex:1;min-width:210px;padding:6px 10px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== P.15 CKD 調量表 ==================== -->
+    <section class="slide" data-ch="Ch5" data-chname="Ch5 CKD、透析與 CRRT" data-color="#3D5A80" data-title="CKD / HD 調量表與決策順序" data-dur="2.5" data-cum="31.5" data-notes="特別標出美國 FDA 與 EMA/多國在 Apixaban / Rivaroxaban / Dabigatran 上的法規差異，以及 Asundexian 未核准於 AF。">
+      <div class="s-hdr">
+        <div><div class="s-kick">CH5・CKD 1–5 / HD DOSING</div><h2 class="s-title">抗凝與抗血小板在 CKD 1–5 期 / HD 之代謝與調量表</h2></div>
+        <span class="s-time num">2.5 min（累計 31:30）</span>
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>藥物</th><th>腎排 / HD 清除</th><th>CKD 1–3 (≥30)</th><th>CKD 4 (15–29)</th><th>CKD 5 / HD (&lt;15)</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Warfarin</strong></td><td>低 / 不清除</td><td>INR 2.0–3.0</td><td>INR 2.0–3.0</td><td>傳統標準（防 ARN/Calciphylaxis）</td></tr>
+            <tr class="hl-a"><td><strong>Apixaban</strong></td><td>~27% / 極低</td><td>5 mg BID（3 項條件符合 2 項→2.5）</td><td>趨近保守評估</td><td><strong>FDA: 5/2.5 mg BID (PK)</strong>｜<strong>EMA: 避免</strong></td></tr>
+            <tr class="hl-a"><td><strong>Rivaroxaban</strong></td><td>36% / 低</td><td>&gt;50: 20；30–50: 15</td><td>AF: 15 mg 晚餐</td><td>多避免（FDA PK 15 mg）</td></tr>
+            <tr class="hl-r"><td><strong>Edoxaban</strong></td><td>~50% / 低</td><td><strong>CrCl&gt;95 AF 禁</strong>；30–50: 30</td><td>30 mg QD</td><td><strong>禁用</strong></td></tr>
+            <tr class="hl-r"><td><strong>Dabigatran</strong></td><td><strong>80% / HD 50–60%</strong></td><td>150/110 BID</td><td>FDA 75 PK / EMA 禁</td><td><strong>禁用</strong></td></tr>
+            <tr><td><strong>UFH / Argatroban</strong></td><td>非腎排 / 不清</td><td>常規</td><td><strong>免調</strong></td><td><strong>住院首選 / HIT 首選</strong></td></tr>
+            <tr><td><strong>Tirofiban / Epti</strong></td><td>65% / 50% (HD清)</td><td>正常</td><td><strong>Tiro ≤60 減半 / Epti &lt;50 減半</strong></td><td><strong>Eptifibatide HD 禁用</strong></td></tr>
+            <tr><td><strong>Asundexian</strong></td><td>多途徑 / 待定</td><td>非 AF 適應症</td><td>查最新仿單</td><td>無透析標準；<strong>未核准 AF</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card sage xs"><strong>決策順序：</strong>CKD 1–3 DOAC 首選｜CKD 4 Apixaban 或 Warfarin｜CKD 5/HD <strong>先問該不該用（SDM 可不抗凝）</strong>；確須用：Warfarin 或（美 FDA 轄區）Apixaban。</div>
+    </section>
+
+    <!-- ==================== P.16 CRRT + RCA 換算器 ==================== -->
+    <section class="slide" data-ch="Ch5" data-chname="Ch5 CKD、透析與 CRRT" data-color="#3D5A80" data-title="CRRT 抗凝與 RCA 中毒比值換算器" data-dur="2.5" data-cum="34" data-notes="示範台灣醫院總鈣常為 mg/dL，必須除以 4 轉成 mmol/L 後再除以 iCa。">
+      <div class="s-hdr">
+        <div><div class="s-kick">CH5・CRRT & RCA TOXICITY</div><h2 class="s-title">CRRT 抗凝順位 ＋ 檸檬酸鹽中毒比值換算器</h2></div>
+        <span class="s-time num">2.5 min（累計 34:00）</span>
+      </div>
+      <div class="g2">
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>順位</th><th>策略</th><th>目標 / 提醒</th></tr></thead>
+            <tbody>
+              <tr class="hl-g"><td><strong>1</strong></td><td><strong>RCA (檸檬酸鹽)</strong></td><td>post-filter iCa 0.25–0.35；全身 1.0–1.2</td></tr>
+              <tr><td><strong>2</strong></td><td>系統性 UFH</td><td>5–10 U/kg/hr；aPTT 1.5–2.0×</td></tr>
+              <tr><td><strong>3</strong></td><td>無抗凝</td><td>QB ≥150–200、FF &lt;20–25%</td></tr>
+              <tr class="hl-a"><td><strong>HIT</strong></td><td>RCA ± Argatroban</td><td>停全部肝素含封管</td></tr>
+              <tr><td><strong>後線</strong></td><td>Nafamostat</td><td>留意高血鉀、類過敏</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card coral">
+          <h4>RCA 檸檬酸鹽中毒比值換算器</h4>
+          <div class="row" style="margin-bottom:6px;">
+            <label class="xs">Total Ca：<input type="number" id="rcT" value="10.8" step="0.1" style="width:72px;" oninput="calcRca()">
+              <select id="rcU" onchange="rcaUnit()"><option value="mgdl">mg/dL</option><option value="mmol">mmol/L</option></select>
+            </label>
+            <label class="xs">iCa (mmol/L)：<input type="number" id="rcI" value="0.96" step="0.01" min="0.2" max="3" style="width:72px;" oninput="calcRca()"></label>
+          </div>
+          <div class="row" style="margin-bottom:6px;">
+            <button class="btn btn-xs" onclick="document.getElementById('rcT').value=11.2;document.getElementById('rcU').value='mgdl';document.getElementById('rcI').value=0.95;calcRca()">中毒範例</button>
+            <button class="btn btn-xs" onclick="document.getElementById('rcT').value=8.6;document.getElementById('rcU').value='mgdl';document.getElementById('rcI').value=1.12;calcRca()">安全範例</button>
+          </div>
+          <div id="rcOut" class="card white sm"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== P.17 GIB 重啟矩陣 ==================== -->
+    <section class="slide" data-ch="Ch6" data-chname="Ch6 大出血穩定後重啟" data-color="#C85A44" data-title="消化道大出血 (GIB) 重啟矩陣" data-dur="2.5" data-cum="36.5" data-notes="GIB 重啟以「天」為單位計算。Sung 2010 顯示止血後即刻重啟 Aspirin+PPI 可大幅降低 8 週全因死亡率。">
+      <div class="s-hdr">
+        <div><div class="s-kick">CH6・POST-GIB RESTART</div><h2 class="s-title">消化道大出血（GIB）穩定後重啟矩陣（以「天」計算）</h2></div>
+        <span class="s-time num">2.5 min（累計 36:30）</span>
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>類別 / 風險</th><th>建議重啟時機</th><th>實證與處置重點</th></tr></thead>
+          <tbody>
+            <tr class="hl-r"><td><strong>OAC 極高風險</strong>（機械二尖瓣、近 3 月中風/VTE）</td><td>Warf <strong>3–5 天</strong>（極端 48–72h）/ DOAC <strong>3–7 天</strong></td><td>確認內視鏡止血與 Hb 穩定；上 GI 必併 PPI</td></tr>
+            <tr><td><strong>OAC 中風險</strong></td><td>多於 <strong>7–14 天內</strong>恢復</td><td>高 GI 風險考量換 Apixaban</td></tr>
+            <tr><td><strong>難控病灶 / Angiodysplasia</strong></td><td>延至 <strong>≥14 天以上</strong></td><td>積極內視鏡根治，或評估 <strong>LAAO</strong></td></tr>
+            <tr class="hl-g"><td><strong>Aspirin / SAPT 二級預防</strong></td><td>Aspirin <strong>0–3 天</strong> / P2Y₁₂ <strong>1–5 天</strong></td><td><strong>Sung 2010 RCT：</strong>8 週死亡率 <strong>1.3% vs 12.9%</strong></td></tr>
+            <tr class="hl-a"><td><strong>DAPT 近期支架 (&lt;1–3 月)</strong></td><td>Aspirin 不停；P2Y₁₂ 停 <strong>≤5 天</strong></td><td>搭配 <strong>Pantoprazole / Rabeprazole</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card slate xs"><strong>注意：</strong>PPI 對<strong>上消化道（UGIB）</strong>具明確保護，但對<strong>下消化道（LGIB）</strong>無直接黏膜保護效果。</div>
+    </section>
+
+    <!-- ==================== P.18 ICH 重啟矩陣 ==================== -->
+    <section class="slide" data-ch="Ch6" data-chname="Ch6 大出血穩定後重啟" data-color="#C85A44" data-title="顱內出血 (ICH) 重啟矩陣" data-dur="2.5" data-cum="39" data-notes="ICH 前置 4 評估：CT 穩定、SBP<130、MRI SWI/GRE 評估 CAA、排除結構病灶。">
+      <div class="s-hdr">
+        <div><div class="s-kick">CH6・POST-ICH RESTART</div><h2 class="s-title">顱內出血（ICH）穩定後重啟矩陣（以「週」計算）</h2></div>
+        <span class="s-time num">2.5 min（累計 39:00）</span>
+      </div>
+      <div class="card amber xs"><strong>前置 4 評估：</strong>① CT 血腫穩定；② 嚴控血壓 <strong>SBP &lt;130 mmHg</strong>；③ MRI (SWI/GRE) 確認微出血與 CAA；④ 排除 AVM/動脈瘤/腫瘤。</div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>適應症 / 位置</th><th>建議重啟時機</th><th>實證與替代方案</th></tr></thead>
+          <tbody>
+            <tr class="hl-r"><td><strong>MHV 機械瓣膜</strong></td><td>Warfarin <strong>1–2 週</strong></td><td>DOAC 禁用；跨科逐案權衡</td></tr>
+            <tr><td><strong>AF 深部 / 高血壓性 ICH</strong></td><td>AHA <strong>7–8 週</strong> / ESC 4–8 週</td><td>首選 <strong>DOAC</strong></td></tr>
+            <tr class="hl-r"><td><strong>AF 腦葉型 / 疑似 CAA</strong></td><td><strong>原則上避免長期 OAC</strong></td><td>ENRICH-AF 暫停腦葉/cSAH；優先 <strong>LAAO</strong></td></tr>
+            <tr><td><strong>急性 VTE</strong></td><td>預防 <strong>24–48h</strong> / 治療 <strong>2–4 週</strong></td><td>無法抗凝之近端 DVT/PE 先置可回收 <strong>IVC filter</strong></td></tr>
+            <tr class="hl-g"><td><strong>抗血小板二級 SAPT</strong></td><td><strong>2–4 週</strong></td><td><strong>RESTART 試驗：</strong>HR 0.51 / 延伸 0.87</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card slate xs"><strong>CKD/HD 整合要點：</strong>急診期採無肝素透析、避免血壓劇烈波動，重啟前須以 Cockcroft-Gault CrCl 重新校正劑量。</div>
+    </section>
+
+    <!-- ==================== P.19 檢驗敏感度與干擾 ==================== -->
+    <section class="slide" data-ch="Ch7" data-chname="Ch7 凝血檢驗判讀陷阱" data-color="#4A6B82" data-title="凝血檢驗敏感度與干擾總表" data-dur="2" data-cum="41" data-notes="總結傳統篩檢與特殊檢驗（anti-Xa、dTT）的干擾因素：檢體前誤差、外源 AT 有無的相反判讀、1:1 混合試驗失準與 dRVVT 偽陽性。">
+      <div class="s-hdr">
+        <div><div class="s-kick">CH7・LAB SENSITIVITY & PITFALLS</div><h2 class="s-title">PT/INR、aPTT、TT、dTT/ECT、anti-Xa 敏感度與干擾總表</h2></div>
+        <span class="s-time num">2 min（累計 41:00）</span>
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>項目</th><th>UFH</th><th>LMWH</th><th>Warfarin</th><th>Apixaban</th><th>Riva / Edox</th><th>Dabigatran</th></tr></thead>
+          <tbody>
+            <tr><td><strong>PT / INR</strong></td><td>多不敏感</td><td>不敏感</td><td><strong>高度敏感</strong></td><td><strong>極低 (假正常)</strong></td><td>輕～中度</td><td>輕～中度</td></tr>
+            <tr><td><strong>aPTT</strong></td><td><strong>高度敏感</strong></td><td>輕/不線性</td><td>輕～中度</td><td>多不敏感</td><td>輕/不可靠</td><td>高濃度平台化</td></tr>
+            <tr><td><strong>TT / dTT</strong></td><td>TT 極敏</td><td>TT 輕中</td><td>無影響</td><td>無影響</td><td>無影響</td><td><strong>dTT/ECT 定量首選</strong></td></tr>
+            <tr><td><strong>anti-Xa</strong></td><td>UFH 曲線</td><td>LMWH 曲線</td><td>無影響</td><td>專屬曲線</td><td>專屬曲線</td><td>無影響</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="g2 xs">
+        <div class="card coral"><strong>關鍵干擾 1：</strong>檢體前誤差（採血不足 / Hct&gt;55% / 肝素封管污染 / 延遲離心 PF4）；FVII vs FII 假達標；高 FVIII 假抗藥性 vs 低 AT；LA / FXII 延長。</div>
+        <div class="card slate"><strong>關鍵干擾 2：</strong>Argatroban 飆 INR；anti-Xa 交叉干擾與「<strong>含外源 AT 掩蓋缺乏 vs 不含外源 AT</strong>」；Peak/Trough 抽血；<strong>1:1 混合試驗失準</strong>；dRVVT 偽陽性（<strong>DOAC-Stop</strong>）。</div>
+      </div>
+    </section>
+
+    <!-- ==================== P.20 7 大翻牌演練 ==================== -->
+    <section class="slide" data-ch="Ch7" data-chname="Ch7 凝血檢驗判讀陷阱" data-color="#4A6B82" data-title="7 大床邊檢驗誤判翻牌演練" data-dur="3" data-cum="44" data-notes="互動翻牌揭曉答案，系統即時統計已翻看進度。">
+      <div class="s-hdr">
+        <div><div class="s-kick">CH7・7 BEDSIDE LAB TRAP CASES</div><h2 class="s-title">7 大床邊檢驗誤判翻牌演練（已翻看 <span id="flipCnt" class="num">0</span> / 7）</h2></div>
+        <div class="row">
+          <button class="btn btn-xs" onclick="flipAll(true)">全部翻開</button>
+          <button class="btn btn-xs" onclick="flipAll(false)">重置收合</button>
+          <span class="s-time num">3 min（累計 44:00）</span>
+        </div>
+      </div>
+      <div class="flip-grid" id="flipGrid">
+        <div class="flip-card" role="button" tabindex="0" aria-expanded="false" onclick="toggleFlip(this)"><div class="flip-q"><span>1. 透析/ICU：aPTT 測不出、TT 極長</span><span class="tag t-amber">翻牌</span></div><div class="flip-a"><strong>陷阱：</strong>含肝素封管液污染｜<strong>錯：</strong>輸 FFP｜<strong>對：</strong>周邊重抽或 <strong>Hepzyme</strong> 處理。</div></div>
+        <div class="flip-card" role="button" tabindex="0" aria-expanded="false" onclick="toggleFlip(this)"><div class="flip-q"><span>2. 敗血症：高劑量 UFH aPTT 仍低</span><span class="tag t-amber">翻牌</span></div><div class="flip-a"><strong>陷阱：</strong>高 FVIII 或低 AT｜<strong>錯：</strong>倍增 UFH｜<strong>對：</strong>改測 <strong>UFH anti-Xa</strong>。</div></div>
+        <div class="flip-card" role="button" tabindex="0" aria-expanded="false" onclick="toggleFlip(this)"><div class="flip-q"><span>3. Apixaban：急診 PT/aPTT 皆正常</span><span class="tag t-amber">翻牌</span></div><div class="flip-a"><strong>陷阱：</strong>敏感度極低｜<strong>錯：</strong>直接開刀｜<strong>對：</strong>問末次時間＋CrCl＋專屬 anti-Xa。</div></div>
+        <div class="flip-card" role="button" tabindex="0" aria-expanded="false" onclick="toggleFlip(this)"><div class="flip-q"><span>4. Rivaroxaban 改 UFH：anti-Xa 破表</span><span class="tag t-amber">翻牌</span></div><div class="flip-a"><strong>陷阱：</strong>交叉疊加干擾｜<strong>錯：</strong>反覆停 UFH｜<strong>對：</strong>短期改看 aPTT。</div></div>
+        <div class="flip-card" role="button" tabindex="0" aria-expanded="false" onclick="toggleFlip(this)"><div class="flip-q"><span>5. Warf 接 Argatroban：INR 飆 4.5</span><span class="tag t-amber">翻牌</span></div><div class="flip-a"><strong>陷阱：</strong>協同偽升高｜<strong>錯：</strong>打 Vit K₁｜<strong>對：</strong>測 chromogenic FX。</div></div>
+        <div class="flip-card" role="button" tabindex="0" aria-expanded="false" onclick="toggleFlip(this)"><div class="flip-q"><span>6. LMWH 治療期：晨間 anti-Xa 偏低</span><span class="tag t-amber">翻牌</span></div><div class="flip-a"><strong>陷阱：</strong>誤抽成波谷｜<strong>錯：</strong>加量 LMWH｜<strong>對：</strong>第 3–4 劑後 3–4h 抽波峰。</div></div>
+        <div class="flip-card" role="button" tabindex="0" aria-expanded="false" onclick="toggleFlip(this)"><div class="flip-q"><span>7. SLE/APS：基準 aPTT 即 55–60 秒</span><span class="tag t-amber">翻牌</span></div><div class="flip-a"><strong>陷阱：</strong>狼瘡抗凝物質 (LA)｜<strong>錯：</strong>不敢抗凝｜<strong>對：</strong>改用 <strong>UFH anti-Xa</strong>。</div></div>
+      </div>
+    </section>
+
+    <!-- ==================== P.21 AF+PCI 動態模擬器 ==================== -->
+    <section class="slide" data-ch="Ch8" data-chname="Ch8 AF+PCI、風險與 LAAO" data-color="#4F6F52" data-title="AF+PCI 動態降階時間軸模擬器" data-dur="2.5" data-cum="46.5" data-notes="一鍵切換 7 種臨床場景，動態重繪 TAT / DAT / OAC 單藥時間軸。">
+      <div class="s-hdr">
+        <div><div class="s-kick">CH8・AF+PCI DYNAMIC TIMELINE</div><h2 class="s-title">AF 合併 ACS/PCI 動態降階時間軸模擬器 ＋ 8 大 RCT</h2></div>
+        <span class="s-time num">2.5 min（累計 46:30）</span>
+      </div>
+      <div class="row" data-pick="pci">
+        <button class="btn btn-xs on" onclick="setPci('acs_std')">ACS 預設</button>
+        <button class="btn btn-xs" onclick="setPci('acs_hi')">ACS 高缺血</button>
+        <button class="btn btn-xs" onclick="setPci('acs_vhbr')">ACS 極高 HBR</button>
+        <button class="btn btn-xs" onclick="setPci('ccs_std')">CCS 預設</button>
+        <button class="btn btn-xs" onclick="setPci('ccs_hi')">CCS 高缺血</button>
+        <button class="btn btn-xs" onclick="setPci('ccs_vhbr')">CCS 極高 HBR</button>
+        <button class="btn btn-xs" onclick="setPci('ckd')">CKD 4–5 / HD</button>
+      </div>
+      <div id="pciBar" style="display:flex;height:38px;border-radius:10px;overflow:hidden;border:1px solid var(--border-strong);"></div>
+      <div id="pciOut" class="card sage sm"></div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>8 大里程碑試驗</th><th>核心比較</th><th>結論</th></tr></thead>
+          <tbody>
+            <tr><td><strong>WOEST / PIONEER AF-PCI / RE-DUAL PCI</strong></td><td>移除 Aspirin / 降階 DOAC vs VKA+TAT</td><td>顯著減少大出血</td></tr>
+            <tr class="hl-g"><td><strong>AUGUSTUS (2019/2020)</strong></td><td>2×2: Apix vs VKA / Asp vs Pbo</td><td>Apix 10.5% vs 14.7%；Asp 16% vs 9%（防血栓集中前 30d）</td></tr>
+            <tr><td><strong>ENTRUST-AF PCI / MASTER DAPT</strong></td><td>Edox vs VKA / 極短療程</td><td>支持提早降階</td></tr>
+            <tr class="hl-g"><td><strong>AFIRE (2019) / EPIC-CAD (2024)</strong></td><td>OAC 單藥 vs OAC+SAPT</td><td>滿 6–12 月轉單藥降出血保死亡率</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ==================== P.22 ★★★ CORE v3.1: 三合一即時風險計算器 ==================== -->
+    <section class="slide" id="slide22" data-ch="Ch8" data-chname="Ch8 AF+PCI、風險與 LAAO" data-color="#C2610C" data-title="三合一即時風險計算器與數字解釋 (v3.1)" data-dur="3.5" data-cum="50" data-notes="【v3.1 核心升級】預設自動載入「範例 C｜68 歲男 AF 併 ACS/PCI 雙抗」，無須額外點擊即可看到三個分數的完整數字解釋、堆疊長條圖、三指引差異與 CKD/HD 警示。可點擊「全螢幕專注計算模式」大畫面操作。">
+      <div class="s-hdr">
+        <div>
+          <div class="row"><span class="s-kick">CH8・CORE v3.1 UPGRADE</span><span class="v3-badge">v3.1 升級：即時數字解釋引擎</span></div>
+          <h2 class="s-title">三合一即時風險計算器（CHA₂DS₂-VASc/VA・HAS-BLED・DOAC Score）</h2>
+        </div>
+        <div class="row">
+          <button class="btn btn-xs" id="focusBtn" onclick="toggleFocus22()">⤢ 全螢幕專注計算模式</button>
+          <button class="btn btn-xs btn-amber" onclick="copy3in1Summary()">📋 複製評估摘要</button>
+          <span class="s-time num">3.5 min（累計 50:00）</span>
+        </div>
+      </div>
+
+      <div class="row" style="justify-content:space-between;">
+        <div class="tabs">
+          <button class="tab active" onclick="swTab(this,'s22-calc','s22')">互動計算與即時解釋</button>
+          <button class="tab blue" onclick="swTab(this,'s22-ref','s22')">三大分數完整解讀速查表</button>
+        </div>
+        <div class="row" data-pick="ex">
+          <button class="btn btn-xs" onclick="loadEx('A')">範例 A｜低風險 AF</button>
+          <button class="btn btn-xs" onclick="loadEx('B')">範例 B｜典型門診</button>
+          <button class="btn btn-xs on" onclick="loadEx('C')">範例 C｜AF+PCI 雙抗 (預設)</button>
+          <button class="btn btn-xs" style="border-color:var(--coral);color:var(--coral);" onclick="loadEx('D')">範例 D｜高齡雙高 HD</button>
+          <button class="btn btn-xs" onclick="loadEx('R')">↺ 重設全部</button>
+        </div>
+      </div>
+
+      <!-- TAB 1: DASHBOARD -->
+      <div id="s22-calc" class="panel active" data-grp="s22">
+        <div class="dash-2">
+          <!-- LEFT COLUMN: ANTI-ERROR INPUTS -->
+          <div class="card white" style="border-color:var(--border-strong);display:flex;flex-direction:column;gap:9px;">
+            <div>
+              <div class="xs" style="font-weight:800;margin-bottom:4px;">1. 年齡級距（單選）</div>
+              <div class="row">
+                <label class="opt"><input type="radio" name="rAge" value="0" onchange="calcV3()"> &lt;65 歲</label>
+                <label class="opt"><input type="radio" name="rAge" value="65" checked onchange="calcV3()"> 65–69 <span class="xs muted">(DOAC+2/CHA+1)</span></label>
+                <label class="opt"><input type="radio" name="rAge" value="70" onchange="calcV3()"> 70–74 <span class="xs muted">(DOAC+3/CHA+1)</span></label>
+                <label class="opt"><input type="radio" name="rAge" value="75" onchange="calcV3()"> 75–79 <span class="xs muted">(DOAC+4/CHA+2)</span></label>
+                <label class="opt"><input type="radio" name="rAge" value="80" onchange="calcV3()"> ≥80 <span class="xs muted">(DOAC+5/CHA+2)</span></label>
+              </div>
+            </div>
+            <div class="g2" style="gap:8px;">
+              <div>
+                <div class="xs" style="font-weight:800;margin-bottom:4px;">2. 生理性別（單選）</div>
+                <div class="row">
+                  <label class="opt"><input type="radio" name="rSex" value="M" checked onchange="calcV3()"> 男性</label>
+                  <label class="opt"><input type="radio" name="rSex" value="F" onchange="calcV3()"> 女性 <span class="xs muted">(VASc+1)</span></label>
+                </div>
+              </div>
+              <div>
+                <div class="xs" style="font-weight:800;margin-bottom:4px;">3. 腎功能 CrCl/eGFR（單選）</div>
+                <div class="row">
+                  <label class="opt"><input type="radio" name="rCr" value="0" onchange="calcV3()"> ≥60</label>
+                  <label class="opt"><input type="radio" name="rCr" value="1" checked onchange="calcV3()"> 30–59 <span class="xs muted">(DOAC+1)</span></label>
+                  <label class="opt"><input type="radio" name="rCr" value="2" onchange="calcV3()"> &lt;30/透析 <span class="xs muted">(DOAC+2/HAS+1)</span></label>
+                </div>
+              </div>
+            </div>
+            <div>
+              <div class="xs" style="font-weight:800;margin-bottom:4px;">4. 併用抗血小板（互斥防重複計分）＋ NSAID</div>
+              <div class="row">
+                <label class="opt"><input type="radio" name="rAp" value="none" onchange="calcV3()"> 無</label>
+                <label class="opt"><input type="radio" name="rAp" value="asp" onchange="calcV3()"> 單用 Aspirin <span class="xs muted">(DOAC+2/HAS+1)</span></label>
+                <label class="opt"><input type="radio" name="rAp" value="p2y" onchange="calcV3()"> 單藥 P2Y₁₂ <span class="xs muted">(HAS+1)</span></label>
+                <label class="opt"><input type="radio" name="rAp" value="dapt" checked onchange="calcV3()"> 雙抗 DAPT <span class="xs muted">(DOAC+3/HAS+1)</span></label>
+                <label class="opt"><input type="checkbox" id="v_nsaid" onchange="calcV3()"> NSAID <span class="xs muted">(DOAC+1/HAS+1)</span></label>
+              </div>
+            </div>
+            <div>
+              <div class="xs" style="font-weight:800;margin-bottom:4px;">5. 共病與病史（可複選）</div>
+              <div class="row">
+                <label class="opt"><input type="checkbox" id="v_hf" onchange="calcV3()"> 心衰竭 C <span class="xs muted">(CHA+1)</span></label>
+                <label class="opt"><input type="checkbox" id="v_htn_hx" checked onchange="if(!this.checked)document.getElementById('v_htn_unc').checked=false;calcV3()"> 高血壓病史 H <span class="xs muted">(CHA+1/DOAC+1)</span></label>
+                <label class="opt"><input type="checkbox" id="v_htn_unc" checked onchange="if(this.checked)document.getElementById('v_htn_hx').checked=true;calcV3()"> SBP&gt;160 未控 <span class="xs muted">(HAS+1)</span></label>
+                <label class="opt"><input type="checkbox" id="v_dm" checked onchange="calcV3()"> 糖尿病 D <span class="xs muted">(CHA+1/DOAC+1)</span></label>
+                <label class="opt"><input type="checkbox" id="v_str" onchange="calcV3()"> 中風/TIA/栓塞 S₂ <span class="xs muted">(CHA+2/HAS+1/DOAC+1)</span></label>
+                <label class="opt"><input type="checkbox" id="v_vasc" checked onchange="calcV3()"> 血管疾病 V <span class="xs muted">(CHA+1)</span></label>
+                <label class="opt"><input type="checkbox" id="v_liv" onchange="calcV3()"> 肝病 <span class="xs muted">(HAS+1/DOAC+2)</span></label>
+                <label class="opt"><input type="checkbox" id="v_bld" onchange="calcV3()"> 既往出血 <span class="xs muted">(HAS+1/DOAC+3)</span></label>
+                <label class="opt"><input type="checkbox" id="v_alc" onchange="calcV3()"> 酒精≥8飲/週 <span class="xs muted">(HAS+1)</span></label>
+                <label class="opt"><input type="checkbox" id="v_inr" onchange="calcV3()"> Labile INR <span class="xs muted">(HAS+1 僅VKA)</span></label>
+                <label class="opt"><input type="checkbox" id="v_bmi" onchange="calcV3()"> BMI&lt;18.5 <span class="xs muted">(DOAC+1)</span></label>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT COLUMN: 4 LIVE INTERPRETATION CARDS -->
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <div class="g2" style="gap:8px;">
+              <!-- CARD 1: CHA2DS2-VASc & VA -->
+              <div class="card slate" id="cardCha">
+                <div style="display:flex;justify-content:space-between;align-items:baseline;">
+                  <h4>CHA₂DS₂-VASc / VA</h4>
+                  <span class="xs muted">中風風險</span>
+                </div>
+                <div class="row" style="margin:2px 0;">
+                  <span class="score-big num" style="color:var(--slate);" id="outVasc">4</span><span class="xs muted">/9 (VASc)</span>
+                  <span class="score-big num" style="color:var(--slate);margin-left:10px;" id="outVa">4</span><span class="xs muted">/8 (VA)</span>
+                </div>
+                <div class="xs" id="outChaRisk" style="font-weight:700;margin-bottom:3px;"></div>
+                <div class="xs t2" id="outChaGuide"></div>
+              </div>
+
+              <!-- CARD 2: HAS-BLED -->
+              <div class="card coral" id="cardHas">
+                <div style="display:flex;justify-content:space-between;align-items:baseline;">
+                  <h4>HAS-BLED（0–9 分）</h4>
+                  <span class="tag t-coral" id="outHasTier">高出血風險</span>
+                </div>
+                <div class="row" style="margin:2px 0;">
+                  <span class="score-big num" style="color:var(--coral);" id="outHas">3</span><span class="xs muted">/9 (VKA 世代)</span>
+                </div>
+                <div class="xs" id="outHasRisk" style="font-weight:700;margin-bottom:3px;"></div>
+                <div class="xs t2" id="outHasNote"></div>
+              </div>
+            </div>
+
+            <!-- CARD 3: DOAC SCORE + STACKED BAR -->
+            <div class="card amber" id="cardDoac">
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+                <div class="row">
+                  <h4 style="margin:0;">DOAC Score（0–10 封頂）</h4>
+                  <span class="score-big num" style="color:var(--amber);" id="outDoac">8</span>
+                  <span class="xs muted" id="outDoacRaw"></span>
+                </div>
+                <span class="tag t-amber" id="outDoacTier">高風險 5–10%/年</span>
+              </div>
+              <div class="stk-bar" id="doacStkBar" style="margin:6px 0 4px;"></div>
+              <div class="row xs muted" id="doacLegend" style="gap:9px;"></div>
+              <div class="xs muted" id="doacFoot" style="margin-top:4px;">C-statistic vs HAS-BLED：RE-LY 0.73 vs 0.60｜GARFIELD-AF 0.71 vs 0.66｜COMBINE-AF 0.67 vs 0.63</div>
+            </div>
+
+            <!-- CARD 4: NET CLINICAL BENEFIT & ACTIONS -->
+            <div class="card sage" id="cardNet">
+              <h4 style="margin-bottom:4px;">跨量表「淨臨床效益與行動決策」綜合判讀</h4>
+              <div class="xs" id="outNetText" style="margin-bottom:5px;"></div>
+              <div class="xs" id="outModList"></div>
+              <div id="outCkdWarn" class="card coral xs" style="display:none;margin-top:6px;padding:7px 10px;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: REFERENCE MATRIX -->
+      <div id="s22-ref" class="panel tbl-wrap" data-grp="s22">
+        <table>
+          <thead><tr><th>項目 / 風險層級</th><th>CHA₂DS₂-VASc / VA</th><th>HAS-BLED（VKA 世代）</th><th>DOAC Score（0–10 封頂）</th></tr></thead>
+          <tbody>
+            <tr><td><strong>開發背景</strong></td><td>歐洲 AF 世代（2024 ESC 改 VA）</td><td>Euro Heart Survey (VKA)</td><td>RE-LY → GARFIELD-AF → COMBINE-AF</td></tr>
+            <tr><td><strong>年齡計分</strong></td><td>65–74: +1｜≥75: +2</td><td>&gt;65: +1</td><td>65–69:+2｜70–74:+3｜75–79:+4｜≥80:+5</td></tr>
+            <tr><td><strong>腎功能</strong></td><td>未納入</td><td>透析/移植/SCr&gt;2.26: +1</td><td>30–59: +1｜&lt;30/HD: +2</td></tr>
+            <tr><td><strong>年化風險參考</strong></td><td>0:~0.2%｜2:~2.2%｜4:~4.0–4.8%｜≥7:~10–15%</td><td>0:~1.1%｜2:~1.9%｜3:~3.7%｜4:~8.7%｜≥5:~12.5%+</td><td>0–3:&lt;1%｜4–5:1–1.99%｜6–7:2–4.99%｜8–9:5–10%｜≥10:≥10%(~13.9%)</td></tr>
+            <tr><td><strong>核心警訊</strong></td><td>2026 APHRS 維持 VASc (Class I, A)</td><td>含 Labile INR（不適用 DOAC）；<strong>≥3 勿單獨停藥</strong></td><td>2025 LAAO 世代 (N=1,464, 11.7% HD) ≥10 預測力優於 HAS-BLED</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ==================== P.23 Boston Criteria v2.0 ==================== -->
+    <section class="slide" data-ch="Ch8" data-chname="Ch8 AF+PCI、風險與 LAAO" data-color="#6B4E71" data-title="Boston Criteria v2.0 MRI 檢核器" data-dur="1.5" data-cum="51.5" data-notes="v2.0 新增 CSO-PVS >20 與 WMH-MS >10，病理世代敏 79.8%/特 84.7%，但 2024 社區世代敏僅 38.8%。">
+      <div class="s-hdr">
+        <div><div class="s-kick">CH8・BOSTON CRITERIA v2.0</div><h2 class="s-title">Boston Criteria v2.0 腦部 MRI CAA 檢核器</h2></div>
+        <span class="s-time num">1.5 min（累計 51:30）</span>
+      </div>
+      <div class="card plum">
+        <div class="row" style="margin-bottom:8px;">
+          <label class="opt"><input type="checkbox" id="b50" checked onchange="calcBos()"> ≥50 歲且排除外傷/AVM/腫瘤/血管炎</label>
+          <label class="opt"><input type="checkbox" id="bDp" onchange="calcBos()"> 出現基底核/視丘/腦幹出血性病灶</label>
+          <label class="xs">嚴格腦葉出血性病灶：<select id="bLb" onchange="calcBos()"><option value="0">0 個</option><option value="1" selected>1 個</option><option value="2">≥2 個</option></select></label>
+          <label class="opt"><input type="checkbox" id="bPvs" checked onchange="calcBos()"> 嚴重 CSO-PVS (&gt;20)</label>
+          <label class="opt"><input type="checkbox" id="bWmh" onchange="calcBos()"> WMH-MS (&gt;10)</label>
+        </div>
+        <div id="bosOut" class="card white sm"></div>
+      </div>
+      <div class="card slate xs"><strong>驗證效能提醒：</strong>病理驗證世代 Probable CAA 敏感度 <strong>79.8%</strong> / 特異度 <strong>84.7%</strong>（vs v1.5: 70.8% / 88.8%）；惟 2024 社區世代敏感度僅 <strong>38.8%</strong>（特異度 83.5%）。</div>
+    </section>
+
+    <!-- ==================== P.24 SVG #4 LAAO ==================== -->
+    <section class="slide" data-ch="Ch8" data-chname="Ch8 AF+PCI、風險與 LAAO" data-color="#6B4E71" data-title="SVG #4：LAAO 解剖路徑與併發症" data-dur="2" data-cum="53.5" data-notes="互動切換 LAAO 置放路徑、內皮化窗口、DRT 裝置血栓與 PDL 殘餘滲漏。">
+      <div class="s-hdr">
+        <div><div class="s-kick">CH8・INTERACTIVE SVG MECHANISM #4</div><h2 class="s-title">經皮左心耳封堵術（LAAO）解剖路徑與併發症切換圖</h2></div>
+        <span class="s-time num">2 min（累計 53:30）</span>
+      </div>
+      <div class="tabs">
+        <button class="tab active" onclick="setLaao(1,this)">1. 置放路徑</button>
+        <button class="tab green" onclick="setLaao(2,this)">2. 內皮化窗口</button>
+        <button class="tab red" onclick="setLaao(3,this)">3. 裝置血栓 (DRT)</button>
+        <button class="tab" onclick="setLaao(4,this)">4. 殘餘滲漏 (PDL)</button>
+      </div>
+      <div class="g3">
+        <div class="col2 svg-box"><svg id="laaoSvg" viewBox="0 0 680 235" width="100%" style="height:auto;max-height:230px;display:block;"></svg></div>
+        <div class="card plum"><h4 id="laaoT">1. 置放路徑</h4><p class="xs" id="laaoD">經 IVC 進入 RA，穿刺心房中膈進入 LA，於左心耳（LAA）開口精準釋放封堵器隔離血栓好發處。</p></div>
+      </div>
+    </section>
+
+    <!-- ==================== P.25 LAAO 關鍵 RCT ==================== -->
+    <section class="slide" data-ch="Ch8" data-chname="Ch8 AF+PCI、風險與 LAAO" data-color="#6B4E71" data-title="LAAO 國際指引與 2025–2026 RCT" data-dur="2.5" data-cum="56" data-notes="2026 CLOSURE-AF 未達非劣效、CHAMPION-AF 缺血中風 3.2% vs 2.0% 與 DRT 4.8%，顯示 LAAO 尚未取代 DOAC。">
+      <div class="s-hdr">
+        <div><div class="s-kick">CH8・LAAO GUIDELINES & 2025–2026 RCTS</div><h2 class="s-title">LAAO 國際指引定位與關鍵 RCT 對照表</h2></div>
+        <span class="s-time num">2.5 min（累計 56:00）</span>
+      </div>
+      <div class="card white xs"><strong>指引定位：</strong>2023 ACC（CI IIa / HBR IIb）｜2024 ESC（CI IIb C / 外科 I B）｜<strong>2026 APHRS</strong>（不可行 IIb B / SDM I A）｜台灣健保特材補助/自費門檻請核對最新公告。</div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>試驗（年份）</th><th>核心數據（LAAO vs 對照）</th><th>臨床啟示</th></tr></thead>
+          <tbody>
+            <tr><td><strong>LAAOS III (NEJM 2021 外科)</strong></td><td>缺血中風/栓塞 <strong>4.8% vs 7.0%</strong> (HR 0.67)</td><td>合併心臟手術疊加保護 Class I</td></tr>
+            <tr><td><strong>PRAGUE-17 (4-yr 2022)</strong></td><td>非手術出血 3.4% vs 5.9%；重大併發症 4.5%</td><td>須權衡前期併發症</td></tr>
+            <tr><td><strong>OPTION (NEJM 2025, N=1,600)</strong></td><td>5.3% vs 5.8% NI；非手術出血 <strong>8.5% vs 18.1%</strong></td><td>電燒後可討論替代選項</td></tr>
+            <tr class="hl-r"><td><strong>CLOSURE-AF (NEJM 2026, N=912)</strong></td><td>均齡 77.9, VASc 5.2, HAS 3.0：<strong>16.8 vs 13.3/100 py</strong> (adj HR 1.28)</td><td><strong>未達非劣效！</strong>高齡雙高風險競爭死亡抵銷獲益</td></tr>
+            <tr class="hl-a"><td><strong>CHAMPION-AF (NEJM 2026, N=3,000)</strong></td><td>5.7% vs 4.8% NI；出血 10.9% vs 19.0%；<strong>缺血中風 3.2% vs 2.0%（45 vs 27 例，HR 1.61）、DRT 4.8%、心包積液 0.7%</strong></td><td>缺血數值仍高於 DOAC</td></tr>
+            <tr class="hl-r"><td><strong>Karakasis 6 RCT (2026, N=7,004)</strong></td><td><strong>缺血中風/全身性栓塞 RR 1.41</strong> (95% CI 1.07–1.86)；非手術出血 RR 0.50</td><td>尚未取代 DOAC 第一線</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="xs muted">＊CATALYST 預計 2029 完成；COMPARE-LAAO / ASAP-TOO 因收案緩慢提前終止。</div>
+    </section>
+
+    <!-- ==================== P.26 4C-AF 突破性中風 ==================== -->
+    <section class="slide" data-ch="Ch9" data-chname="Ch9 突破性中風與總結" data-color="#C2610C" data-title="4C-AF 突破性中風床邊檢核與轉換" data-dur="2.5" data-cum="58.5" data-notes="4C-AF 為記憶架構（ESC 官方為 AF-CARE / 2020 4S-AF）。強調無明確病因不盲目換藥或加 Aspirin；Asundexian 禁用於 AF。">
+      <div class="s-hdr">
+        <div><div class="s-kick">CH9・4C-AF BREAKTHROUGH STROKE</div><h2 class="s-title">4C-AF 突破性中風床邊檢核器與轉換決策</h2></div>
+        <span class="s-time num">2.5 min（累計 58:30）</span>
+      </div>
+      <div class="xs muted">註：4C-AF 為實務記憶架構；ESC 官方為 <strong>AF-CARE (2024)</strong> / <strong>4S-AF (2020)</strong>。</div>
+      <div class="g2">
+        <div class="card amber xs">
+          <label class="opt" style="width:100%;margin-bottom:4px;"><input type="checkbox" class="c4" value="1" onchange="calc4C()"> C1 Compliance：漏服 / Riva 空腹 / 處置中斷</label>
+          <label class="opt" style="width:100%;margin-bottom:4px;"><input type="checkbox" class="c4" value="2" onchange="calc4C()"> C2 Concentration：不當減量 / 低 TTR / 誘導劑</label>
+          <label class="opt" style="width:100%;margin-bottom:4px;"><input type="checkbox" class="c4" value="3" onchange="calc4C()"> C3 Competing：動脈狹窄 / 癌症 / APS / IE</label>
+          <label class="opt" style="width:100%;"><input type="checkbox" class="c4" value="4" onchange="calc4C()"> C4 Cardioembolism：LAA 血栓或排除 C1–C3 失敗</label>
+        </div>
+        <div class="card white xs" id="c4Out">勾選左側查核發現，即時產生建議處置方向。</div>
+      </div>
+      <div class="card slate xs">
+        <strong>轉換紅線：</strong>無原因盲目換藥無 RCT 優效、<strong>勿經驗性加 Aspirin</strong>｜Warfarin 低 TTR → DOAC｜APS/MHV → Warfarin｜CAT → LMWH｜<strong>Asundexian 禁用於 AF</strong>｜輔助 LAAO（STR-OAC LAAO 2.8% vs 8.9%/py 觀察性，待 ELAPSE）須排除活動性 LAA 血栓並續用 OAC。
+      </div>
+    </section>
+
+    <!-- ==================== P.27 總結與致謝 ==================== -->
+    <section class="slide" data-ch="Ch9" data-chname="Ch9 突破性中風與總結" data-color="#C2610C" data-title="6 大 Take-Home 與參考指引" data-dur="1.5" data-cum="60" data-notes="剛好 60.0 分鐘準時結尾！感謝聆聽與交流。">
+      <div class="s-hdr">
+        <div><div class="s-kick">CH9・SUMMARY &amp; REFERENCES</div><h2 class="s-title">6 大 Take-Home Messages、2025–2026 里程碑與參考指引</h2></div>
+        <span class="s-time num">1.5 min（累計 60:00）</span>
+      </div>
+      <div class="g3 xs">
+        <div class="card coral"><strong>1. 大出血逆轉：</strong>FXa DOAC 首選 4F-PCC（Andexxa 2025/12/23 撤證）；Ticagrelor 輸血小板多無效。</div>
+        <div class="card amber"><strong>2. 停藥與橋接：</strong>DOAC 不橋接；Warfarin 僅高風險橋接；ASRA 椎管內停藥較嚴格。</div>
+        <div class="card slate"><strong>3. CKD / CRRT：</strong>調量看 CG CrCl；防 Calciphylaxis/ARN；RCA 注意 mg/dL÷4÷iCa ≥2.5。</div>
+        <div class="card sage"><strong>4. AF+PCI 降階：</strong>預設 TAT ≤1 週，高缺血 ≤1 月，6–12 月轉單藥 OAC。</div>
+        <div class="card plum"><strong>5. 檢驗陷阱：</strong>PT/aPTT 正常不能排除 Apixaban；aPTT 低勿忘高 FVIII/LA。</div>
+        <div class="card white" style="border:2px solid var(--amber);"><strong>6. LAAO 與 4C-AF：</strong>LAAO 未取代 DOAC；Asundexian <strong>禁用於 AF</strong>。</div>
+      </div>
+      <div class="card white xs">
+        <strong>主要參考指引：</strong>ACC/AHA/ACCP/HRS 2023 AF｜ESC 2023 ACS / 2024 AF｜<strong>APHRS 2026 AF</strong>｜CHEST 2022 圍術期｜KDIGO｜AHA/ASA 2022 ICH｜ESGE 2021 / ACG-CAG 2022 GIB｜ASRA 區域麻醉指引。
+      </div>
+      <div class="row" style="justify-content:center;margin-top:8px;">
+        <button class="btn btn-amber" onclick="goSlide(21)">🧮 重返三合一風險計算器 (P.22)</button>
+        <button class="btn" onclick="goSlide(0)">🏠 回到封面 (P.1)</button>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- Speaker Notes Drawer -->
+<aside class="notes" id="notesBox">
+  <div id="notesMeta" class="xs" style="color:#F1C896;font-weight:800;margin-bottom:3px;"></div>
+  <div id="notesTxt" class="sm"></div>
+</aside>
+
+<!-- Overview Modal -->
+<div class="modal" id="ovModal" onclick="if(event.target===this) toggleOverview(false)">
+  <div class="modal-box">
+    <div class="modal-hdr">
+      <strong>全頁縮圖總覽（27 頁・60.0 分鐘）</strong>
+      <input class="sb-search" id="ovSearch" type="text" placeholder="搜尋頁面..." style="width:220px;" oninput="renderOverview()" />
+      <button class="btn btn-xs" onclick="toggleOverview(false)">關閉 (Esc)</button>
+    </div>
+    <div class="ov-grid" id="ovGrid"></div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast">已複製評估摘要</div>
+
+<!-- Bottom Floating Dock -->
+<footer class="dock">
+  <div class="dock-grp">
+    <button class="btn btn-xs" onclick="goSlide(0)">🏠 封面 (P.1)</button>
+    <button class="btn btn-xs" onclick="goSlide(1)">📑 議程 (P.2)</button>
+    <button class="btn btn-xs" id="backBtn" onclick="goBack()" disabled>↩ 返回前頁</button>
+    <button class="btn btn-xs" onclick="goSlide(cur-1)">◀ 上一頁</button>
+    <button class="btn btn-xs btn-amber" onclick="goSlide(cur+1)">下一頁 ▶</button>
+  </div>
+  <div class="dock-grp">
+    <select class="dock-sel" id="dockSel" onchange="goSlide(parseInt(this.value,10));this.blur()" aria-label="跳至頁面"></select>
+    <input class="dock-inp num" id="dockInp" type="number" min="1" max="27" placeholder="頁碼" onkeydown="if(event.key==='Enter') jumpInp()" />
+    <button class="btn btn-xs" onclick="jumpInp()">Go</button>
+  </div>
+  <div class="dock-grp ch-pills-wrap">
+    <button class="ch-pill" onclick="goSlide(2)">機轉</button>
+    <button class="ch-pill" onclick="goSlide(7)">逆轉</button>
+    <button class="ch-pill" onclick="goSlide(10)">術前</button>
+    <button class="ch-pill" onclick="goSlide(13)">腎/CRRT</button>
+    <button class="ch-pill" onclick="goSlide(16)">重啟</button>
+    <button class="ch-pill" onclick="goSlide(18)">檢驗</button>
+    <button class="ch-pill" onclick="goSlide(20)">AF+PCI</button>
+    <button class="ch-pill" onclick="goSlide(21)">風險/LAAO</button>
+    <button class="ch-pill" onclick="goSlide(25)">4C-AF</button>
+  </div>
+</footer>
+
+<script>
+const slides = Array.from(document.querySelectorAll('.slide'));
+const TOTAL = slides.length;
+let cur = 0, hist = [], tSec = 0, tId = null, tBase = 0;
+
+/* 每頁內容包一層，依畫面大小自動放大字級（投影時小字也看得清楚） */
+slides.forEach((s, i) => {
+  const w = document.createElement('div');
+  w.className = 'slide-in' + (i === 0 ? ' is-cover' : '');
+  while (s.firstChild) w.appendChild(s.firstChild);
+  s.appendChild(w);
+});
+let userScale = 1;
+try { userScale = Math.min(1.6, Math.max(0.7, parseFloat(localStorage.getItem('deckScale')) || 1)); } catch (e) {}
+function fitSlide() {
+  const s = slides[cur], w = s.firstElementChild;
+  if (window.innerWidth <= 1060) { w.style.zoom = userScale; return; }
+  const cs = getComputedStyle(s);
+  const availW = s.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+  const ok = z => {
+    w.style.zoom = z;
+    return s.scrollHeight <= s.clientHeight + 1 && s.scrollWidth <= s.clientWidth + 1 &&
+      !Array.from(w.querySelectorAll('.tbl-wrap')).some(t => t.scrollWidth > t.clientWidth + 1);
+  };
+  let lo = 0.8, hi = Math.max(1, Math.min(1.9, availW / 880));
+  if (!ok(hi)) { for (let k = 0; k < 7; k++) { const m = (lo + hi) / 2; if (ok(m)) lo = m; else hi = m; } } else lo = hi;
+  w.style.zoom = (lo * userScale).toFixed(3);
+}
+function setScale(d) {
+  userScale = Math.min(1.6, Math.max(0.7, Math.round((userScale + d) * 10) / 10));
+  try { localStorage.setItem('deckScale', userScale); } catch (e) {}
+  fitSlide(); showToast('字級 ' + Math.round(userScale * 100) + '%');
+}
+/* 切換選項後若內容變長而超出畫面，才重新縮放 */
+function refitIfOverflow() { const s = slides[cur]; if (s.scrollHeight > s.clientHeight + 1) fitSlide(); }
+
+function fmt(s) {
+  const neg = s < 0, a = Math.abs(Math.round(s));
+  return (neg ? '-' : '') + String(Math.floor(a/60)).padStart(2,'0') + ':' + String(a%60).padStart(2,'0');
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(showToast.id);
+  showToast.id = setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+function goSlide(idx, push = true) {
+  if (!Number.isFinite(idx)) return;
+  idx = Math.max(0, Math.min(TOTAL - 1, idx));
+  if (idx === cur && slides[cur].classList.contains('active')) return;
+  if (push) { hist.push(cur); if (hist.length > 60) hist.shift(); }
+  slides[cur].classList.remove('active');
+  exitFocus22();
+  cur = idx;
+  slides[cur].classList.add('active');
+  slides[cur].scrollTop = 0;
+  fitSlide();
+  syncUI();
+}
+function goBack() { if (hist.length) goSlide(hist.pop(), false); }
+function jumpInp() {
+  const v = parseInt(document.getElementById('dockInp').value, 10);
+  const el = document.getElementById('dockInp');
+  if (!isNaN(v) && v >= 1 && v <= TOTAL) { goSlide(v - 1); el.value = ''; el.blur(); }
+  else showToast('請輸入 1–' + TOTAL + ' 的頁碼');
+}
+
+function syncUI() {
+  const s = slides[cur];
+  document.getElementById('dockSel').value = String(cur);
+  document.getElementById('backBtn').disabled = hist.length === 0;
+  document.querySelectorAll('.seg').forEach((el, i) => {
+    el.classList.toggle('active', i === cur);
+    el.classList.toggle('passed', i < cur);
+  });
+  document.querySelectorAll('.sb-item').forEach(el => {
+    el.classList.toggle('active', parseInt(el.dataset.i, 10) === cur);
+  });
+  document.getElementById('notesMeta').textContent = `P.${cur+1}/${TOTAL}｜${s.dataset.title}｜建議 ${s.dataset.dur} 分鐘（累計目標 ${fmt(parseFloat(s.dataset.cum)*60)}）`;
+  document.getElementById('notesTxt').textContent = s.dataset.notes || '';
+  document.querySelector('.sb-item.active')?.scrollIntoView({ block: 'nearest' });
+  const starts = [2, 7, 10, 13, 16, 18, 20, 21, 25];
+  const on = starts.filter(x => x <= cur).length - 1;
+  document.querySelectorAll('.ch-pill').forEach((el, i) => el.classList.toggle('active', i === on));
+  try { history.replaceState(null, '', '#p' + (cur + 1)); } catch (e) {}
+  updateTimer();
+}
+
+function buildNav() {
+  document.getElementById('segBar').innerHTML = slides.map((s, i) => {
+    const w = (parseFloat(s.dataset.dur) / 60) * 100;
+    return `<div class="seg" style="width:${w}%;background:${s.dataset.color};" title="P.${i+1} ${s.dataset.title} (${s.dataset.dur} 分鐘 / 累計 ${s.dataset.cum} 分鐘)" onclick="goSlide(${i})"></div>`;
+  }).join('');
+  document.getElementById('dockSel').innerHTML = slides.map((s, i) => `<option value="${i}">P.${i+1} ${s.dataset.title}</option>`).join('');
+  renderSidebar();
+}
+function renderSidebar() {
+  const q = (document.getElementById('sbSearch').value || '').toLowerCase();
+  let last = '', html = '';
+  slides.forEach((s, i) => {
+    const txt = `${i+1} ${s.dataset.chname} ${s.dataset.title}`.toLowerCase();
+    if (q && !txt.includes(q)) return;
+    if (s.dataset.chname !== last) { last = s.dataset.chname; html += `<div class="sb-ch"><span>${last}</span></div>`; }
+    html += `<button class="sb-item ${i===cur?'active':''}" data-i="${i}" onclick="goSlide(${i});if(window.innerWidth<=1060)document.getElementById('sidebar').classList.remove('mobile-open');"><span class="sb-p num">P.${i+1}</span><span>${s.dataset.title}</span><span class="sb-m num">${s.dataset.dur}m</span></button>`;
+  });
+  document.getElementById('sbList').innerHTML = html || `<div class="xs muted" style="padding:10px;">查無符合頁面</div>`;
+}
+function toggleSidebar() {
+  setTimeout(fitSlide, 230);
+  const sb = document.getElementById('sidebar');
+  if (window.innerWidth <= 1060) sb.classList.toggle('mobile-open');
+  else sb.classList.toggle('collapsed');
+}
+function toggleNotes() { document.getElementById('notesBox').classList.toggle('open'); }
+function toggleFull() {
+  if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+  else document.exitFullscreen?.();
+}
+function toggleOverview(open) {
+  const m = document.getElementById('ovModal');
+  if (open) { renderOverview(); m.classList.add('open'); } else m.classList.remove('open');
+}
+function renderOverview() {
+  const q = (document.getElementById('ovSearch').value || '').toLowerCase();
+  document.getElementById('ovGrid').innerHTML = slides.map((s, i) => {
+    if (q && !`${i+1} ${s.dataset.title} ${s.dataset.chname}`.toLowerCase().includes(q)) return '';
+    return `<button class="ov-tile ${i===cur?'current':''}" onclick="goSlide(${i});toggleOverview(false);">
+      <div class="xs" style="color:${s.dataset.color};font-weight:800;">P.${i+1}｜${s.dataset.ch}</div>
+      <div class="sm" style="font-weight:800;margin:2px 0;">${s.dataset.title}</div>
+      <div class="xs muted num">${s.dataset.dur} min（累計 ${s.dataset.cum} m）</div>
+    </button>`;
+  }).join('');
+}
+
+/* Timer */
+function updateTimer() {
+  const target = parseFloat(slides[cur].dataset.cum) * 60;
+  const diff = tSec - target;
+  document.getElementById('tTxt').textContent = `${fmt(tSec)} / 60:00`;
+  document.getElementById('tDiff').textContent = diff > 0 ? `落後 +${fmt(diff)}` : `目標 ${fmt(target)}`;
+  const d = document.getElementById('tDot');
+  d.className = 't-dot' + (diff > 90 ? ' over' : diff > 0 ? ' warn' : '');
+}
+function toggleTimer() {
+  const b = document.getElementById('tBtn');
+  if (tId) { clearInterval(tId); tId = null; b.textContent = '繼續'; }
+  else {
+    tBase = Date.now() - tSec * 1000; // 以實際時鐘計算，分頁切到背景也不會變慢
+    tId = setInterval(() => { tSec = Math.floor((Date.now() - tBase) / 1000); updateTimer(); }, 500);
+    b.textContent = '暫停';
+  }
+}
+function resetTimer() { if (tId) { clearInterval(tId); tId = null; } tSec = 0; document.getElementById('tBtn').textContent = '開始'; updateTimer(); }
+
+/* Keyboard */
+document.addEventListener('keydown', e => {
+  const el = e.target, k = e.key.toLowerCase();
+  const modalOpen = document.getElementById('ovModal').classList.contains('open');
+  if (e.key === 'Escape') {
+    if (el.blur) el.blur();
+    toggleOverview(false);
+    document.getElementById('notesBox').classList.remove('open');
+    document.getElementById('sidebar').classList.remove('mobile-open');
+    exitFocus22(); fitSlide();
+    return;
+  }
+  if (e.ctrlKey || e.metaKey || e.altKey) return; // 保留 Ctrl+F、Ctrl+S 等瀏覽器快捷鍵
+  if (el.tagName === 'SELECT' || el.tagName === 'TEXTAREA') return;
+  if (el.tagName === 'INPUT') {
+    if (!['radio', 'checkbox'].includes(el.type)) return;
+    if (el.type === 'radio' && k.startsWith('arrow')) return;
+  }
+  if ((e.key === 'Enter' || e.key === ' ') && el.getAttribute && el.getAttribute('role') === 'button') { e.preventDefault(); el.click(); return; }
+  if (k === 'g') { toggleOverview(!modalOpen); return; }
+  if (modalOpen) return;
+  const go = { arrowright: cur + 1, pagedown: cur + 1, arrowleft: cur - 1, pageup: cur - 1, home: 0, end: TOTAL - 1 }[k];
+  if (go !== undefined) { e.preventDefault(); goSlide(go); }
+  else if (k === 's') toggleNotes();
+  else if (k === 'f') toggleFull();
+  else if (k === 't') toggleTimer();
+  else if (k === '+' || k === '=') setScale(0.1);
+  else if (k === '-') setScale(-0.1);
+});
+
+/* 選項按鈕的選取狀態 */
+function clearPick(g) { document.querySelectorAll(`[data-pick="${g}"] .btn.on`).forEach(b => b.classList.remove('on')); }
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-pick] .btn');
+  if (b) { clearPick(b.closest('[data-pick]').dataset.pick); if (!b.textContent.includes('重設')) b.classList.add('on'); }
+  if (e.target.closest('.slide')) requestAnimationFrame(refitIfOverflow);
+});
+document.addEventListener('change', e => { if (e.target.closest('#s22-calc')) clearPick('ex'); requestAnimationFrame(refitIfOverflow); });
+
+function swTab(btn, pid, grp) {
+  Array.from(btn.parentElement.querySelectorAll('.tab')).forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll(`.panel[data-grp="${grp}"]`).forEach(p => p.classList.toggle('active', p.id === pid));
+  fitSlide();
+}
+
+/* ===== SVG #1 Coagulation ===== */
+let coagMode = 'cascade', coagTmr = null, coagIdx = -1;
+function setCoagTab(m, btn) {
+  coagMode = m; renderCoag(); resetCoag();
+}
+function renderCoag() {
+  document.querySelectorAll('[onclick^="setCoagTab"]').forEach(b => b.classList.toggle('active', b.getAttribute('onclick').includes(`'${coagMode}'`)));
+  const s = document.getElementById('coagSvg');
+  if (coagMode === 'cascade') {
+    s.innerHTML = `
+      <rect x="8" y="8" width="228" height="122" rx="10" fill="#FEF3E6" stroke="#F1C896"/><text x="18" y="25" font-size="11" font-weight="800" fill="#C2610C">外在路徑 (PT/INR)</text>
+      <rect x="8" y="138" width="228" height="128" rx="10" fill="#EBF0F5" stroke="#B4C6D9"/><text x="18" y="155" font-size="11" font-weight="800" fill="#3D5A80">內在路徑 (aPTT)</text>
+      <line x1="150" y1="68" x2="278" y2="115" stroke="#C2610C" stroke-width="2.5" class="flow-dash"/>
+      <line x1="150" y1="202" x2="278" y2="145" stroke="#3D5A80" stroke-width="2.5" class="flow-dash"/>
+      <line x1="395" y1="130" x2="444" y2="130" stroke="#C85A44" stroke-width="2.5" class="flow-dash"/>
+      <line x1="560" y1="130" x2="604" y2="130" stroke="#4F6F52" stroke-width="2.5" class="flow-dash"/>
+      <g id="cn_TF" class="svg-node"><rect x="26" y="42" width="124" height="50" rx="10" fill="#fff" stroke="#C2610C" stroke-width="2"/><text x="88" y="65" text-anchor="middle" font-size="12" font-weight="800">TF + VIIa</text><text x="88" y="80" text-anchor="middle" font-size="10" fill="#85756E">Ca²⁺ / PL</text></g>
+      <g id="cn_XI" class="svg-node"><rect x="26" y="170" width="124" height="46" rx="10" fill="#fff" stroke="#3D5A80" stroke-width="2"/><text x="88" y="191" text-anchor="middle" font-size="11" font-weight="800">XIIa→XIa→IXa</text><text x="88" y="206" text-anchor="middle" font-size="10" fill="#85756E">+VIIIa Tenase</text></g>
+      <g id="cn_Xa" class="svg-node"><rect x="278" y="96" width="117" height="68" rx="10" fill="#fff" stroke="#C2610C" stroke-width="2.2"/><text x="336" y="126" text-anchor="middle" font-size="14" font-weight="900" fill="#C2610C">Factor Xa</text><text x="336" y="146" text-anchor="middle" font-size="10" fill="#85756E">+Va Prothrombinase</text></g>
+      <g id="cn_IIa" class="svg-node"><rect x="444" y="96" width="116" height="68" rx="10" fill="#fff" stroke="#C85A44" stroke-width="2.2"/><text x="502" y="126" text-anchor="middle" font-size="14" font-weight="900" fill="#C85A44">IIa 凝血酶</text><text x="502" y="146" text-anchor="middle" font-size="10" fill="#85756E">Thrombin Burst</text></g>
+      <g id="cn_Fib" class="svg-node"><rect x="604" y="98" width="142" height="64" rx="10" fill="#4F6F52"/><text x="675" y="126" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">Fibrin (Ia)</text><text x="675" y="144" text-anchor="middle" font-size="10" fill="#ECF3EC">FXIIIa 交聯穩固</text></g>
+      <g id="cn_AT" class="svg-node"><rect x="278" y="196" width="282" height="44" rx="10" fill="#ECF3EC" stroke="#4F6F52" stroke-width="2"/><text x="419" y="216" text-anchor="middle" font-size="11.5" font-weight="800" fill="#4F6F52">AT-III / Protein C-S / TFPI</text><text x="419" y="232" text-anchor="middle" font-size="10" fill="#5C4F4A">肝素/LMWH/Fondaparinux 需經 AT-III</text></g>
+    `;
+  } else if (coagMode === 'cell') {
+    s.innerHTML = `
+      <rect x="16" y="26" width="224" height="220" rx="14" fill="#FEF3E6" stroke="#C2610C" stroke-width="2"/><text x="128" y="54" text-anchor="middle" font-size="13" font-weight="900" fill="#C2610C">1. 啟動期 Initiation</text><text x="128" y="110" text-anchor="middle" font-size="11.5" font-weight="700">TF–VIIa → 少量 FXa</text><text x="128" y="140" text-anchor="middle" font-size="11.5" font-weight="700">產生微量凝血酶 (IIa)</text>
+      <rect x="268" y="26" width="224" height="220" rx="14" fill="#EBF0F5" stroke="#3D5A80" stroke-width="2"/><text x="380" y="54" text-anchor="middle" font-size="13" font-weight="900" fill="#3D5A80">2. 放大期 Amplification</text><text x="380" y="110" text-anchor="middle" font-size="11.5" font-weight="700">活化血小板並啟動</text><text x="380" y="140" text-anchor="middle" font-size="11.5" font-weight="700">輔因子 V、VIII、XI</text>
+      <rect x="520" y="26" width="224" height="220" rx="14" fill="#ECF3EC" stroke="#4F6F52" stroke-width="2"/><text x="632" y="54" text-anchor="middle" font-size="13" font-weight="900" fill="#4F6F52">3. 擴增期 Propagation</text><text x="632" y="110" text-anchor="middle" font-size="11.5" font-weight="700">IXa–VIIIa + Xa–Va</text><text x="632" y="140" text-anchor="middle" font-size="12" font-weight="900" fill="#4F6F52">Thrombin Burst</text>
+    `;
+  } else {
+    s.innerHTML = `
+      <rect x="16" y="32" width="224" height="208" rx="14" fill="#ECF3EC" stroke="#4F6F52" stroke-width="2"/><text x="128" y="64" text-anchor="middle" font-size="13" font-weight="900" fill="#4F6F52">AT-III 抗凝血酶</text><text x="128" y="120" text-anchor="middle" font-size="11.5">中和 IIa、Xa</text><text x="128" y="146" text-anchor="middle" font-size="10.5" fill="#5C4F4A">肝素可提升數百～千倍</text>
+      <rect x="268" y="32" width="224" height="208" rx="14" fill="#EBF0F5" stroke="#3D5A80" stroke-width="2"/><text x="380" y="64" text-anchor="middle" font-size="13" font-weight="900" fill="#3D5A80">Protein C / S</text><text x="380" y="120" text-anchor="middle" font-size="11.5">IIa+TM 活化 APC</text><text x="380" y="146" text-anchor="middle" font-size="10.5" fill="#5C4F4A">分解 Va 與 VIIIa</text>
+      <rect x="520" y="32" width="224" height="208" rx="14" fill="#FEF3E6" stroke="#C2610C" stroke-width="2"/><text x="632" y="64" text-anchor="middle" font-size="13" font-weight="900" fill="#C2610C">TFPI + Protein S</text><text x="632" y="120" text-anchor="middle" font-size="11.5">抑制 TF–VIIa–Xa</text><text x="632" y="146" text-anchor="middle" font-size="10.5" fill="#5C4F4A">關閉啟動期開關</text>
+    `;
+  }
+}
+const cSeq = ['cn_TF','cn_XI','cn_Xa','cn_IIa','cn_Fib'];
+function playCoag() {
+  if (coagMode !== 'cascade') { coagMode = 'cascade'; renderCoag(); }
+  resetCoag();
+  const step = () => {
+    coagIdx++;
+    if (coagIdx >= cSeq.length) { clearInterval(coagTmr); coagTmr = null; return; }
+    selCoag([cSeq[coagIdx]]);
+  };
+  coagTmr = setInterval(step, 850); step();
+}
+function stopCoag() { if (coagTmr) { clearInterval(coagTmr); coagTmr = null; } coagIdx = -1; }
+function selCoag(ids) {
+  document.querySelectorAll('#coagSvg .svg-node').forEach(n => n.classList.toggle('sel', ids.includes(n.id)));
+}
+function coagInfo(tag, title, desc) {
+  document.getElementById('ciTag').textContent = tag;
+  document.getElementById('ciTitle').textContent = title;
+  document.getElementById('ciDesc').textContent = desc;
+}
+function resetCoag() {
+  stopCoag(); selCoag([]); clearPick('coag');
+  coagInfo('點選藥物或檢驗', '凝血靶點總覽', '傳統瀑布對應 PT/aPTT；真實體內為細胞為本模型（啟動 → 放大 → 擴增期凝血酶爆發）。');
+}
+const dMap = {
+  UFH:[['cn_AT','cn_Xa','cn_IIa'],'UFH','經 AT-III 1:1 抑 IIa/Xa；Protamine 完全逆轉。'],
+  LMWH:[['cn_AT','cn_Xa'],'LMWH','優勢抑 FXa；Protamine 僅部分 ~60%。'],
+  Fonda:[['cn_AT','cn_Xa'],'Fondaparinux','純抑 FXa；CrCl<30 禁用。'],
+  Warf:[['cn_TF','cn_XI','cn_Xa','cn_IIa'],'Warfarin','抑 VKORC1 (II/VII/IX/X, PC/PS)；4F-PCC + Vit K₁。'],
+  FXa:[['cn_Xa'],'FXa DOAC','直接抑 FXa；4F-PCC 標準逆轉（Andexxa 撤證）。'],
+  Dabi:[['cn_IIa'],'Dabigatran','直接抑 IIa；Idarucizumab 5 g 逆轉。'],
+  DTI:[['cn_IIa'],'Argatroban/Bivalirudin','IV DTI；停滴代謝。'],
+  Asun:[['cn_XI'],'Asundexian (FXIa)','2026/11 FDA 核准非心因中風；未核准 AF。'],
+  Citrate:[['cn_TF','cn_XI','cn_Xa'],'Citrate','螯合游離 Ca²⁺；IV 補鈣逆轉。']
+};
+function hlDrug(k) {
+  stopCoag();
+  if (coagMode !== 'cascade') { coagMode = 'cascade'; renderCoag(); }
+  const x = dMap[k];
+  selCoag(x[0]); coagInfo('藥物靶點高亮', x[1], x[2]);
+}
+function hlLab(k) {
+  const m = {
+    PT:[['cn_TF','cn_Xa','cn_IIa','cn_Fib'],'PT/INR','外在與共同路徑；對 Apixaban 極不敏感。'],
+    aPTT:[['cn_XI','cn_Xa','cn_IIa','cn_Fib'],'aPTT','內在與共同路徑；易受高 FVIII/LA 干擾。'],
+    TT:[['cn_IIa','cn_Fib'],'TT/dTT','測凝血酶將纖維蛋白原轉為纖維蛋白；dTT 定量 Dabigatran。'],
+    antiXa:[['cn_Xa'],'anti-Xa','DOAC 須專屬校準曲線。']
+  }[k];
+  stopCoag();
+  if (coagMode !== 'cascade') { coagMode = 'cascade'; renderCoag(); }
+  selCoag(m[0]); coagInfo('檢驗範圍高亮', m[1], m[2]);
+}
+
+/* ===== SVG #2 Platelet ===== */
+let pStep = 1, pSel = null;
+function setPltStep(n) {
+  pStep = n; pSel = null; clearPick('pdrug'); renderPltSvg();
+  const x = [
+    ['血管收縮','血管受損後反射性收縮，減少局部血流，並暴露內皮下膠原蛋白。'],
+    ['血小板沾黏','vWF 橋接暴露的膠原蛋白與血小板 GP Ib/IX/V。'],
+    ['活化與釋放','COX-1/TXA₂、ADP–P2Y₁₂ 與凝血酶–PAR-1 路徑共同放大血小板活化。'],
+    ['血小板凝集','GP IIb/IIIa 活化後，以纖維蛋白原橋接相鄰血小板，形成初級血栓。']
+  ][n - 1];
+  document.getElementById('piTag').textContent = `步驟 ${n} / 4`;
+  document.getElementById('piTitle').textContent = x[0];
+  document.getElementById('piDesc').textContent = x[1];
+}
+function renderPltSvg() {
+  const ur = document.getElementById('uremiaChk').checked;
+  document.getElementById('pltSvg').innerHTML = `
+    <rect x="8" y="8" width="744" height="194" rx="12" fill="#FDFBF7" stroke="#E6DFD5"/>
+    <rect x="8" y="206" width="220" height="54" rx="8" fill="${pStep===1?'#FEF3E6':'#EBF0F5'}" stroke="${pStep===1?'#C2610C':'#3D5A80'}" stroke-width="${pStep===1?3:1}"/><text x="118" y="238" text-anchor="middle" font-size="11" font-weight="800" fill="${pStep===1?'#C2610C':'#3D5A80'}">${pStep===1?'血管收縮 →':'內皮細胞'}</text>
+    <rect x="234" y="218" width="292" height="42" rx="6" fill="#FDECE8" stroke="#C85A44" stroke-width="2" stroke-dasharray="5,3"/>
+    <text x="380" y="244" text-anchor="middle" font-size="11.5" font-weight="800" fill="#C85A44">膠原蛋白暴露 Collagen</text>
+    <rect x="532" y="206" width="220" height="54" rx="8" fill="${pStep===1?'#FEF3E6':'#EBF0F5'}" stroke="${pStep===1?'#C2610C':'#3D5A80'}" stroke-width="${pStep===1?3:1}"/><text x="642" y="238" text-anchor="middle" font-size="11" font-weight="800" fill="${pStep===1?'#C2610C':'#3D5A80'}">${pStep===1?'← 血管收縮':'內皮細胞'}</text>
+    <rect x="260" y="182" width="240" height="28" rx="8" fill="${pStep>=2?'#FEF3E6':'#F7F4EF'}" stroke="#C2610C" stroke-width="2"/>
+    <text x="380" y="200" text-anchor="middle" font-size="11" font-weight="800" fill="#C2610C">vWF ↔ GP Ib/IX/V 沾黏</text>
+    <rect x="190" y="48" width="380" height="122" rx="28" fill="#fff" stroke="${pStep>=3?'#C2610C':'#D2C5B4'}" stroke-width="2.5"/>
+    <g id="pr_COX" class="svg-node"><rect x="212" y="84" width="82" height="36" rx="8" fill="#FEF3E6" stroke="#C2610C"/><text x="253" y="106" text-anchor="middle" font-size="10.5" font-weight="800">COX-1</text></g>
+    <g id="pr_P2Y" class="svg-node"><rect x="304" y="84" width="82" height="36" rx="8" fill="#FDECE8" stroke="#C85A44"/><text x="345" y="106" text-anchor="middle" font-size="10.5" font-weight="800">P2Y₁₂</text></g>
+    <g id="pr_PDE" class="svg-node"><rect x="396" y="84" width="76" height="36" rx="8" fill="#ECF3EC" stroke="#4F6F52"/><text x="434" y="106" text-anchor="middle" font-size="10.5" font-weight="800">PDE</text></g>
+    <g id="pr_PAR" class="svg-node"><rect x="482" y="84" width="68" height="36" rx="8" fill="#F3EEF5" stroke="#6B4E71"/><text x="516" y="106" text-anchor="middle" font-size="10.5" font-weight="800">PAR-1</text></g>
+    <g id="pr_GP" class="svg-node"><rect x="250" y="130" width="260" height="28" rx="8" fill="${pStep>=4?'#C2610C':'#F7F4EF'}" stroke="#C2610C" stroke-width="2"/><text x="380" y="149" text-anchor="middle" font-size="11" font-weight="800" fill="${pStep>=4?'#fff':'#2D2522'}">GP IIb/IIIa ↔ Fibrinogen 凝集</text></g>
+    ${ur ? `<rect x="18" y="34" width="154" height="126" rx="10" fill="#FDECE8" stroke="#C85A44" stroke-width="2"/><text x="95" y="56" text-anchor="middle" font-size="11" font-weight="900" fill="#C85A44">尿毒症障礙 (CKD/HD)</text><text x="95" y="80" text-anchor="middle" font-size="10">✕ vWF 功能異常</text><text x="95" y="102" text-anchor="middle" font-size="10">✕ GP IIb/IIIa 缺損</text><text x="95" y="124" text-anchor="middle" font-size="10">✕ 貧血邊際化下降</text><text x="95" y="146" text-anchor="middle" font-size="10" font-weight="800" fill="#4F6F52">DDAVP 輔助有效</text>` : ''}
+  `;
+  if (pSel) document.getElementById(pSel)?.classList.add('sel');
+}
+function hlPlt(k) {
+  const m = { Asp:['pr_COX','Aspirin','不可逆阻斷 COX-1/TXA₂。'], Clop:['pr_P2Y','Clopidogrel','不可逆 P2Y₁₂ 前驅藥。'], Pras:['pr_P2Y','Prasugrel','中風/TIA 禁忌。'], Tica:['pr_P2Y','Ticagrelor','輸血小板通常無效！'], Cang:['pr_P2Y','Cangrelor','IV 停滴 60 分恢復。'], GP:['pr_GP','Tirofiban/Eptifibatide','腎排須減量；HD 可清。'], PDE:['pr_PDE','Cilostazol/Dipyridamole','升 cAMP；心衰禁用 Cilostazol。'], PAR1:['pr_PAR','Vorapaxar','出血風險高極少用。'] }[k];
+  pSel = m[0];
+  document.getElementById('piTag').textContent = '藥物靶點高亮';
+  document.querySelectorAll('#pltSvg .svg-node').forEach(n => n.classList.remove('sel'));
+  document.getElementById(m[0])?.classList.add('sel');
+  document.getElementById('piTitle').textContent = m[1];
+  document.getElementById('piDesc').textContent = m[2];
+}
+
+/* ===== SVG #3 Fibrinolysis ===== */
+function setFib(m) {
+  const c = { eq:[10,5,10,'生理平衡','PAI-1/2、α₂-antiplasmin 與 TAFI 平衡穩態。',1], tpa:[90,20,25,'Alteplase / Tenecteplase (選擇性)','偏好活化血塊表面 Plasminogen，相對保留全身纖維蛋白原。',0.22], uro:[85,78,82,'Urokinase (非選擇性)','全身纖維蛋白原耗竭，出血風險較高。',0.25], txa:[5,2,4,'Tranexamic acid (TXA 抗纖溶)','競爭阻斷結合位點，穩固既有血塊。',0.98] }[m];
+  document.getElementById('fibT').textContent = c[3]; document.getElementById('fibD').textContent = c[4];
+  document.getElementById('fg1').style.width = c[0]+'%'; document.getElementById('fg1t').textContent = c[0]+'%';
+  document.getElementById('fg2').style.width = c[1]+'%'; document.getElementById('fg2t').textContent = c[1]+'%';
+  document.getElementById('fg3').style.width = c[2]+'%'; document.getElementById('fg3t').textContent = c[2]+'%';
+  document.getElementById('fibSvg').innerHTML = `
+    <rect x="20" y="30" width="210" height="70" rx="12" fill="#EBF0F5" stroke="#3D5A80" stroke-width="2"/><text x="125" y="70" text-anchor="middle" font-size="12" font-weight="800" fill="#3D5A80">Plasminogen → Plasmin</text>
+    <line x1="230" y1="65" x2="298" y2="65" stroke="#3D5A80" stroke-width="${m==='tpa'||m==='uro'?5:2.5}" class="flow-dash"/>
+    ${m==='tpa'?'<text x="125" y="124" text-anchor="middle" font-size="11" font-weight="800" fill="#C2610C">▲ 活化血塊表面 Plasminogen</text>':''}
+    ${m==='uro'?'<text x="125" y="124" text-anchor="middle" font-size="11" font-weight="800" fill="#C85A44">▲ 活化血塊＋循環 Plasminogen</text><text x="125" y="142" text-anchor="middle" font-size="11" font-weight="800" fill="#C85A44">→ 全身纖維蛋白原下降</text>':''}
+    ${m==='txa'?'<text x="264" y="75" text-anchor="middle" font-size="28" font-weight="900" fill="#C85A44">✕</text><text x="125" y="124" text-anchor="middle" font-size="11" font-weight="800" fill="#4F6F52">TXA 阻斷 Lysine 結合位點</text>':''}
+    <g opacity="${c[5]}"><rect x="300" y="20" width="220" height="125" rx="12" fill="#FDECE8" stroke="#C85A44" stroke-width="2.5"/><text x="410" y="88" text-anchor="middle" font-size="13" font-weight="900">交聯纖維蛋白網</text></g>
+    <rect x="300" y="168" width="410" height="54" rx="10" fill="#ECF3EC" stroke="#4F6F52"/><text x="505" y="200" text-anchor="middle" font-size="11.5" font-weight="800" fill="#4F6F52">調控：PAI-1 / α₂-antiplasmin / TAFI</text>
+  `;
+}
+
+/* ===== Reversal Calculators ===== */
+/* 讀取數值：空白或超出 min/max 時回傳 null，不再默默代入預設值 */
+function rd(id) {
+  const e = document.getElementById(id), v = parseFloat(e.value);
+  const ok = Number.isFinite(v) && v >= parseFloat(e.min) && v <= parseFloat(e.max);
+  e.setAttribute('aria-invalid', ok ? 'false' : 'true');
+  return ok ? v : null;
+}
+function badMsg(...ids) {
+  const r = ids.map(id => { const e = document.getElementById(id); return e.getAttribute('aria-invalid') === 'true' ? `${e.min}–${e.max}` : ''; }).filter(Boolean);
+  return `<span class="bad">⚠ 輸入空白或超出範圍（允許 ${r.join('；')}），未計算劑量。</span>`;
+}
+function calcPcc() {
+  const w = rd('pccW'), i = rd('pccI'), out = document.getElementById('pccOut');
+  if (w === null || i === null) { out.innerHTML = badMsg('pccW', 'pccI'); return; }
+  if (i < 2) {
+    out.innerHTML = '<span class="bad">INR &lt;2：低於仿單劑量級距（2–&lt;4 起算），不套用 25 U/kg。</span> 顱內出血且 INR 1.3–1.9 時，AHA/ASA 2022 可考量 PCC 10–20 U/kg，請個案評估。';
+    return;
+  }
+  const r = i > 6 ? 50 : i >= 4 ? 35 : 25;
+  const u = Math.round(r * Math.min(w, 100));
+  out.innerHTML = `建議 <strong>4F-PCC：${r} U/kg</strong> → <strong>${u.toLocaleString()} U IV</strong>${w > 100 ? '（已依 100 kg 封頂計算）' : '（體重 >100 kg 以 100 kg 計）'}＋ <strong>Vitamin K₁ 5–10 mg IV</strong> 慢速輸注；給藥後 <strong>15–30 分鐘</strong>複驗 INR。`;
+}
+function calcUfh() {
+  const u = rd('ufhU'), m = rd('ufhM'), out = document.getElementById('ufhOut');
+  if (u === null || m === null) { out.innerHTML = badMsg('ufhU', 'ufhM'); return; }
+  const f = m < 30 ? 1 : m <= 60 ? 0.5 : 0.25;
+  const raw = (u / 100) * f, mg = Math.min(50, raw);
+  out.innerHTML = `建議 <strong>Protamine sulfate：${mg.toFixed(1)} mg IV</strong>（每 100 U 肝素 ${f} mg；${raw > 50 ? `<strong>計算值 ${raw.toFixed(1)} mg，已封頂 50 mg</strong>` : '單次上限 50 mg'}，慢速 <strong>≥10 分鐘</strong>）；15 分鐘後複驗 aPTT；警惕魚類/NPH 胰島素過敏。`;
+}
+function calcLmwh() {
+  const d = rd('lmwhD'), h = rd('lmwhH'), out = document.getElementById('lmwhOut');
+  if (d === null || h === null) { out.innerHTML = badMsg('lmwhD', 'lmwhH'); return; }
+  const ren = document.getElementById('lmwhRen').checked;
+  if (h > 12 && !ren) { out.innerHTML = '距末次注射已 &gt;12 小時且無重度腎衰竭，通常無須 Protamine。'; return; }
+  const f = h < 8 ? 1 : 0.5, raw = d * f, mg = Math.min(50, raw);
+  out.innerHTML = `建議 <strong>Protamine sulfate：${mg.toFixed(1)} mg IV</strong>（每 1 mg Enoxaparin ${f} mg；${raw > 50 ? `<strong>計算值 ${raw.toFixed(1)} mg，已封頂 50 mg</strong>` : '上限 50 mg'}）；⚠️ <strong>僅逆轉約 60% anti-Xa 活性</strong>。`;
+}
+
+/* ===== Pre-op Strip ===== */
+function calcOp() {
+  const d = document.getElementById('opD').value, r = document.getElementById('opR').value, lo = document.getElementById('opC').value === 'lo';
+  const asra = r === 'asra', high = r === 'high';
+  // mode: hold=停整日｜cont=續用｜hours=靜脈輸注按小時停｜half=前一日早晨半量
+  let mode = 'hold', off = 0, note = '';
+  if (d === 'ufh') { mode = 'hours'; note = '術前停 <strong>4–6 小時</strong>，確認 aPTT 正常。'; }
+  else if (d === 'cang') { mode = 'hours'; note = '術前停 <strong>1–6 小時</strong>；椎管內麻醉 ASRA 為 3 小時。'; }
+  else if (r === 'vlow') { mode = 'cont'; note = '極低風險處置可續用，或僅跳過術日早劑。'; }
+  else if (d === 'warf') { off = 5; note = '術前查 INR ≤1.4–1.5' + (asra ? '；椎管內麻醉須 INR 正常。' : '。'); }
+  else if (d === 'fxa') { off = asra ? 3 : high ? 2 : 1; note = asra ? 'ASRA 高劑量 FXa DOAC 至少 72 小時。' : '不橋接。CrCl &lt;30 需個案延長或測藥物濃度。'; }
+  else if (d === 'dabi') { off = asra ? (lo ? 5 : 3) : high ? (lo ? 4 : 2) : (lo ? 2 : 1); note = '約 80% 腎排，CrCl &lt;50 須延長；CrCl &lt;30 不適用此表，請測 dTT/濃度並個案評估。'; }
+  else if (d === 'lmwh') { mode = 'half'; note = '治療劑量：Day -1 早晨給半量，距手術 <strong>≥24 小時</strong>。'; }
+  else if (d === 'fonda') { off = high ? 4 : 3; note = '全腎排，依劑量與腎功能調整；CrCl &lt;30 禁用。'; }
+  else if (d === 'asp') {
+    if (high) { off = 5; note = '<strong>僅適用 CNS／脊髓／後眼房／TURP 等零容忍手術</strong>（停 5–7 天）；其他手術的二級預防多建議續用。'; }
+    else { mode = 'cont'; note = asra ? '單用 Aspirin 不須為椎管內麻醉停藥（ASRA）。' : '二級預防一般手術多續用。'; }
+  }
+  else if (d === 'clop') { off = asra ? 7 : 5; note = (asra ? 'ASRA 5–7 天，此處以 7 天示範。' : '') + '不以肝素橋接。'; }
+  else if (d === 'pras') { off = asra ? 10 : 7; note = (asra ? 'ASRA 7–10 天，此處以 10 天示範。' : '') + '不可逆作用，恢復慢。'; }
+  else if (d === 'tica') { off = 5; note = asra ? 'ASRA 2025：5 天。' : '一般 3–5 天，此處以 5 天示範。'; }
+  else if (d === 'cilo') { off = 3; note = '停約 2–3 天。'; }
+
+  const start = -Math.max(7, off + 1), back = (r === 'low' || d === 'warf') ? 1 : 2;
+  const C = { use:['#ECF3EC','#4F6F52'], hold:['#FDECE8','#C85A44'], last:['#EBF0F5','#3D5A80'], op:['#2D2522','#fff'], post:['#FEF3E6','#C2610C'] };
+  let html = '';
+  for (let day = start; day <= 3; day++) {
+    let k = 'use', tx = mode === 'hours' ? '輸注' : mode === 'cont' ? '續用' : '用藥';
+    if (day === 0) { k = 'op'; tx = mode === 'hours' ? '停滴→手術' : '手術'; }
+    else if (day > 0) { if (mode !== 'cont') { k = 'post'; tx = day >= back ? '可重啟' : '評估'; } }
+    else if (mode === 'half' && day === -1) { k = 'last'; tx = '早晨半量'; }
+    else if (mode === 'hold' && day >= -off) { k = 'hold'; tx = '停藥'; }
+    else if (mode === 'hold' && day === -off - 1) { k = 'last'; tx = '末劑'; }
+    html += `<div style="background:${C[k][0]};color:${C[k][1]};border-radius:6px;padding:6px 2px;font-size:11px;font-weight:800;">D${day > 0 ? '+' + day : day}<br>${tx}</div>`;
+  }
+  const strip = document.getElementById('opStrip');
+  strip.style.gridTemplateColumns = `repeat(${4 - start}, minmax(0, 1fr))`;
+  strip.innerHTML = html;
+  const head = mode === 'hold' ? `末劑 <strong>Day -${off + 1}</strong>，術前完整停藥 <strong>${off} 天</strong>` :
+    mode === 'cont' ? '<strong>圍術期續用</strong>' : mode === 'hours' ? '<strong>以小時計停藥</strong>' : '<strong>末劑 Day -1 早晨（半量）</strong>';
+  document.getElementById('opTxt').innerHTML = `${head}｜${note}${mode === 'cont' ? '' : ' 術後重啟須先確認止血。'}`;
+}
+
+/* ===== CG CrCl & RCA ===== */
+function calcCg() {
+  const a = rd('cgA'), w = rd('cgW'), c = rd('cgC'), out = document.getElementById('cgOut');
+  if (a === null || w === null || c === null) { out.innerHTML = badMsg('cgA', 'cgW', 'cgC'); return; }
+  const val = ((140 - a) * w * parseFloat(document.getElementById('cgS').value)) / (72 * c);
+  out.innerHTML = `CG CrCl：<strong>${val.toFixed(1)} mL/min</strong>` + (val < 50 ? ' <span style="color:var(--coral);font-weight:800;">(須檢視 DOAC 減量窗)</span>' : '');
+}
+function rcaUnit() { // 切換單位時同步換算數值
+  const e = document.getElementById('rcT'), v = parseFloat(e.value);
+  if (Number.isFinite(v)) e.value = document.getElementById('rcU').value === 'mmol' ? +(v / 4).toFixed(2) : +(v * 4).toFixed(1);
+  calcRca();
+}
+function calcRca() {
+  const mg = document.getElementById('rcU').value === 'mgdl', e = document.getElementById('rcT');
+  e.min = mg ? 4 : 1; e.max = mg ? 20 : 5; e.step = mg ? 0.1 : 0.01;
+  const t = rd('rcT'), i = rd('rcI'), out = document.getElementById('rcOut');
+  if (t === null || i === null) { out.innerHTML = badMsg('rcT', 'rcI') + ' 請確認單位。'; return; }
+  const tm = mg ? t / 4 : t, r = tm / i;
+  out.innerHTML = `Total Ca: <strong>${tm.toFixed(2)} mmol/L</strong>｜比值: <strong>${r.toFixed(2)}</strong><br>` + (r >= 2.5 ? '<span style="color:var(--coral);font-weight:800;">🔴 ≥2.5 疑檸檬酸鹽蓄積／中毒！</span> 降速/暫停並驗乳酸與 AG。' : '<span style="color:var(--sage);font-weight:800;">🟢 &lt;2.5 未達蓄積警戒值</span>，仍須追蹤 iCa 與酸鹼。');
+}
+
+/* ===== Flip Cards ===== */
+function toggleFlip(el) { el.classList.toggle('open'); updateFlip(); }
+function flipAll(on) { document.querySelectorAll('#flipGrid .flip-card').forEach(c => c.classList.toggle('open', on)); updateFlip(); }
+function updateFlip() { document.querySelectorAll('#flipGrid .flip-card').forEach(c => c.setAttribute('aria-expanded', c.classList.contains('open'))); document.getElementById('flipCnt').textContent = document.querySelectorAll('#flipGrid .flip-card.open').length; }
+
+/* ===== AF+PCI ===== */
+function setPci(k) {
+  const m = {
+    acs_std:[6,44,50,'TAT ≤1週','DAT 12月','預設：住院/1 週內停 Aspirin，Clopidogrel+OAC 滿 12 月轉單藥。'],
+    acs_hi:[14,36,50,'TAT ≤1月','DAT 12月','高缺血複雜解剖：TAT 最長延長至 1 月，DAT 至 12 月。'],
+    acs_vhbr:[5,25,70,'≤1週','DAT 6月 (極高1–3)','額外 HBR：盡早停 Aspirin 並縮短 DAT。'],
+    ccs_std:[6,28,66,'≤1週','DAT 6月','CCS 預設：6 個月轉單藥 OAC。'],
+    ccs_hi:[14,36,50,'TAT ≤1月','DAT 12月','CCS 高缺血：TAT ≤1 月、DAT 12 月。'],
+    ccs_vhbr:[4,18,78,'≤1週','1–3月','MASTER DAPT 精神：極高 HBR 提早降階。'],
+    ckd:[5,28,67,'≤1週','6月(重審)','CKD 4–5/HD：原則不延長 TAT，重算 CG CrCl，併 Pantoprazole。']
+  }[k];
+  document.getElementById('pciBar').innerHTML =
+    `<div style="width:${m[0]}%;min-width:62px;background:#C85A44;color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;">${m[3]}</div>` +
+    `<div style="width:${m[1]}%;background:#D97706;color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;">${m[4]}</div>` +
+    `<div style="width:${m[2]}%;background:#4F6F52;color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;">長期單藥 OAC</div>`;
+  document.getElementById('pciOut').innerHTML = `<strong>處方重點：</strong>${m[5]}`;
+}
+
+/* ===== ★★★ CORE v3.1: 3-IN-1 CALCULATOR & INTERPRETER ★★★ ===== */
+function toggleFocus22() {
+  const active = document.getElementById('slide22').classList.toggle('focus-mode');
+  document.getElementById('focusBtn').textContent = active ? '✕ 退出專注模式 (Esc)' : '⤢ 全螢幕專注計算模式';
+  fitSlide();
+}
+function exitFocus22() {
+  document.getElementById('slide22').classList.remove('focus-mode');
+  document.getElementById('focusBtn').textContent = '⤢ 全螢幕專注計算模式';
+}
+
+function setRadio(name, val) {
+  const el = document.querySelector(`input[name="${name}"][value="${val}"]`);
+  if (el) el.checked = true;
+}
+function loadEx(k) {
+  const ids = ['v_nsaid','v_hf','v_htn_hx','v_htn_unc','v_dm','v_str','v_vasc','v_liv','v_bld','v_alc','v_inr','v_bmi'];
+  ids.forEach(id => document.getElementById(id).checked = false);
+  setRadio('rAge','0'); setRadio('rSex','M'); setRadio('rCr','0'); setRadio('rAp','none');
+
+  if (k === 'B') { setRadio('rAge','70'); setRadio('rSex','F'); document.getElementById('v_htn_hx').checked = true; document.getElementById('v_dm').checked = true; }
+  else if (k === 'C') { setRadio('rAge','65'); setRadio('rSex','M'); setRadio('rCr','1'); setRadio('rAp','dapt'); document.getElementById('v_htn_hx').checked = true; document.getElementById('v_htn_unc').checked = true; document.getElementById('v_dm').checked = true; document.getElementById('v_vasc').checked = true; }
+  else if (k === 'D') { setRadio('rAge','80'); setRadio('rSex','M'); setRadio('rCr','2'); setRadio('rAp','asp'); document.getElementById('v_htn_hx').checked = true; document.getElementById('v_htn_unc').checked = true; document.getElementById('v_dm').checked = true; document.getElementById('v_str').checked = true; document.getElementById('v_bld').checked = true; document.getElementById('v_bmi').checked = true; }
+  calcV3();
+}
+
+let lastSummary = '';
+function calcV3() {
+  const age = parseInt(document.querySelector('input[name="rAge"]:checked').value, 10);
+  const sex = document.querySelector('input[name="rSex"]:checked').value;
+  const cr = parseInt(document.querySelector('input[name="rCr"]:checked').value, 10);
+  const ap = document.querySelector('input[name="rAp"]:checked').value;
+
+  const hf = +document.getElementById('v_hf').checked;
+  const htnHx = +document.getElementById('v_htn_hx').checked;
+  const htnUnc = +document.getElementById('v_htn_unc').checked;
+  const dm = +document.getElementById('v_dm').checked;
+  const str = +document.getElementById('v_str').checked;
+  const vasc = +document.getElementById('v_vasc').checked;
+  const liv = +document.getElementById('v_liv').checked;
+  const bld = +document.getElementById('v_bld').checked;
+  const alc = +document.getElementById('v_alc').checked;
+  const inr = +document.getElementById('v_inr').checked;
+  const bmi = +document.getElementById('v_bmi').checked;
+  const nsaid = +document.getElementById('v_nsaid').checked;
+
+  // CHA2DS2-VA & VASc
+  const ageCha = age >= 75 ? 2 : age >= 65 ? 1 : 0;
+  const va = hf + htnHx + dm + vasc + str * 2 + ageCha;
+  const vascScore = va + (sex === 'F' ? 1 : 0);
+
+  // HAS-BLED
+  const hasAp = (ap !== 'none' || nsaid) ? 1 : 0;
+  const has = htnUnc + (cr === 2 ? 1 : 0) + liv + str + bld + inr + (age >= 65 ? 1 : 0) + hasAp + alc;
+
+  // DOAC Score components
+  const dAge = age === 65 ? 2 : age === 70 ? 3 : age === 75 ? 4 : age === 80 ? 5 : 0;
+  const dCr = cr;
+  const dBld = bld * 3;
+  const dAp = (ap === 'asp' ? 2 : ap === 'dapt' ? 3 : 0) + nsaid;
+  const dLiv = liv * 2;
+  const dOther = htnHx + dm + str + bmi;
+  const rawDoac = dAge + dCr + dBld + dAp + dLiv + dOther;
+  const capDoac = Math.min(10, rawDoac);
+
+  // Stroke Risk Text
+  const sRisk = ['~0.2–0.3%','~0.6–1.3%','~2.2%','~3.2%','~4.0–4.8%','~6.7–7.2%','~9.7–10%','~10–15%'];
+  const sr = sRisk[Math.min(vascScore, 7)];
+
+  document.getElementById('outVasc').textContent = vascScore;
+  document.getElementById('outVa').textContent = va;
+  document.getElementById('outChaRisk').textContent = `未抗凝年化中風風險參考：${sr}`;
+  const thr = sex === 'M' ? 2 : 3; // ACC 與 APHRS：男 ≥2／女 ≥3
+  const accRec = vascScore >= thr ? '建議抗凝 (Class 1)' : vascScore === thr - 1 ? '可考量 (Class 2a)' : '通常不需';
+  const escRec = va >= 2 ? 'Class I 建議' : va === 1 ? 'Class IIa' : '多免抗凝';
+  document.getElementById('outChaGuide').innerHTML = `<strong>2023 ACC:</strong> ${accRec}｜<strong>2024 ESC:</strong> ${escRec}｜<strong>2026 APHRS:</strong> ${vascScore >= thr ? '建議抗凝' : '個別評估'}（沿用 VASc，男≥2／女≥3）`;
+
+  // HAS-BLED Card
+  document.getElementById('outHas').textContent = has;
+  document.getElementById('outHasTier').textContent = has === 0 ? '低出血風險' : has <= 2 ? '中出血風險' : '高出血風險 (≥3)';
+  const hRisk = ['~1.1%','~1.0%','~1.9%','~3.7%','~8.7%','~12.5%+'];
+  document.getElementById('outHasRisk').textContent = `VKA 世代年化大出血參考：${hRisk[Math.min(has, 5)]}`;
+  document.getElementById('outHasNote').innerHTML = (inr ? '<strong style="color:var(--coral);">⚠ Labile INR 僅適用 Warfarin，不適用 DOAC！</strong><br>' : '') + '≥3 分目的為<strong>提醒修正可逆因子</strong>，不可單憑高分拒用或停用抗凝。' + (cr === 2 ? '<br>＊腎功能項原定義為透析／移植／SCr &gt;2.26 mg/dL，此處以 CrCl &lt;30 近似。' : '');
+
+  // DOAC Score Card
+  document.getElementById('outDoac').textContent = capDoac;
+  document.getElementById('outDoacRaw').textContent = rawDoac > 10 ? `顯示 10 分（封頂）｜原始加總 ${rawDoac} 分` : `/ 10 分`;
+  const dTier = capDoac <= 3 ? '極低風險 <1%/年' : capDoac <= 5 ? '低風險 1–1.99%/年' : capDoac <= 7 ? '中風險 2–4.99%/年' : capDoac <= 9 ? '高風險 5–10%/年' : '極高 ≥10% (RE-LY ~13.9%)';
+  document.getElementById('outDoacTier').textContent = dTier;
+
+  // Stacked Bar Chart
+  const segs = [
+    ['年齡', dAge, '#C2610C'], ['腎功能', dCr, '#3D5A80'], ['出血史', dBld, '#C85A44'],
+    ['抗血小板/NSAID', dAp, '#D97706'], ['肝病', dLiv, '#6B4E71'], ['共病/低BMI', dOther, '#4F6F52']
+  ].filter(x => x[1] > 0);
+  const tot = Math.max(1, rawDoac);
+  document.getElementById('doacStkBar').innerHTML = segs.length
+    ? segs.map(x => `<div class="stk-seg" style="width:${(x[1]/tot)*100}%;background:${x[2]};" title="${x[0]}: +${x[1]} 分">${x[1]}</div>`).join('')
+    : `<div class="xs muted" style="width:100%;text-align:center;line-height:20px;">0 分（無額外危險因子）</div>`;
+  document.getElementById('doacLegend').innerHTML = segs.map(x => `<span><strong style="color:${x[2]};">■</strong> ${x[0]} +${x[1]}</span>`).join('');
+  document.getElementById('doacFoot').innerHTML = `C-statistic vs HAS-BLED：RE-LY 0.73 vs 0.60｜GARFIELD-AF 0.71 vs 0.66｜COMBINE-AF 0.67 vs 0.63` +
+    (capDoac >= 10 ? `<br><strong style="color:var(--coral);">★ 2025 多中心 LAAO 世代 (N=1,464, 11.7% HD)：DOAC ≥10 預測 1 年複合終點 (17.6% vs 12.4%) 與出血 (10.9% vs 7.6%) 優於 HAS-BLED！</strong>` : '');
+
+  // Net Clinical Benefit & Modifiable list
+  const mods = [];
+  if (htnUnc) mods.push('嚴控血壓（SBP &lt;130–140）');
+  if (ap !== 'none') mods.push('檢視 AF+PCI 降階並併用 Pantoprazole/Rabeprazole');
+  if (nsaid) mods.push('立即停用 NSAID');
+  if (inr) mods.push('考量由 Warfarin 轉 DOAC 或提升 TTR');
+  if (alc) mods.push('戒除或減少飲酒');
+
+  document.getElementById('outNetText').textContent = va >= 2 && cr === 2 ? `中風風險高（參考 ${sr}），但 CrCl <30／透析族群的抗凝實證有限，出血風險屬「${dTier}」。先以共同決策 (SDM) 評估是否抗凝，再談選藥與劑量。` : va >= 2 ? `本案例具明確抗凝適應症（中風風險參考 ${sr}），出血風險屬「${dTier}」。核心行動為積極控制可修正因子，並選用合適藥物與標準劑量。` : va === 1 ? `CHA₂DS₂-VA 1 分（中風風險參考 ${sr}）：可考量抗凝，與病人共同決策；出血風險屬「${dTier}」。` : 'CHA₂DS₂-VA 0 分：中風風險低，通常不需抗凝，定期重新評估。';
+  document.getElementById('outModList').innerHTML = mods.length ? `<strong>可修正出血因子：</strong>${mods.join('・')}` : '<strong>可修正出血因子：</strong>目前無明顯額外可逆項目。';
+
+  const ckdW = document.getElementById('outCkdWarn');
+  if (cr === 2) {
+    ckdW.style.display = 'block';
+    ckdW.innerHTML = '<strong>CKD 4–5 / HD 專屬警示：</strong>量表未納入尿毒症血小板障礙、血管鈣化與 <strong>Calciphylaxis</strong>；留意 <strong>Apixaban FDA vs EMA</strong> 差異；參照 <strong>2026 CLOSURE-AF</strong>，高齡雙高風險衰弱者須審慎評估侵入性 LAAO 淨效益。';
+  } else ckdW.style.display = 'none';
+
+  lastSummary = `【AF 抗栓三合一風險評估摘要】\nCHA2DS2-VASc: ${vascScore}/9 | CHA2DS2-VA: ${va}/8 (未抗凝年化中風參考 ${sr})\nHAS-BLED: ${has}/9 (${document.getElementById('outHasTier').textContent})\nDOAC Score: ${capDoac}/10${rawDoac>10?' (原始 '+rawDoac+' 分)':''} (${dTier})\n可修正因子: ${mods.length?mods.join('; '):'無'}`;
+}
+
+function copy3in1Summary() {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(lastSummary).then(() => showToast('已複製評估摘要')).catch(fbCopy);
+  } else fbCopy();
+}
+function fbCopy() {
+  const ta = document.createElement('textarea'); ta.value = lastSummary;
+  document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
+  showToast('已複製評估摘要');
+}
+
+/* ===== Boston v2.0 ===== */
+function calcBos() {
+  const ok = document.getElementById('b50').checked, dp = document.getElementById('bDp').checked;
+  const lb = parseInt(document.getElementById('bLb').value, 10);
+  const wm = document.getElementById('bPvs').checked || document.getElementById('bWmh').checked;
+  const o = document.getElementById('bosOut');
+  if (!ok || dp) o.innerHTML = '結果：<strong>不符合純 CAA</strong>（須 ≥50 歲且無深部出血病灶）。';
+  else if (lb >= 2 || (lb === 1 && wm)) o.innerHTML = '結果：<strong style="color:var(--coral);">Probable CAA（極可能 CAA）</strong> → 傾向避開長期 OAC，優先評估 LAAO。';
+  else if (lb === 1 || wm) o.innerHTML = '結果：<strong style="color:var(--amber);">Possible CAA（可能 CAA）</strong> → 須跨科結合血壓與 cSS 權衡。';
+  else o.innerHTML = '結果：<strong>無足夠 CAA 影像證據。</strong>';
+}
+
+/* ===== SVG #4 LAAO ===== */
+function setLaao(mode, btn) {
+  if (btn) { Array.from(btn.parentElement.querySelectorAll('.tab')).forEach(b => b.classList.remove('active')); btn.classList.add('active'); }
+  document.getElementById('laaoSvg').innerHTML = `
+    <rect x="10" y="10" width="660" height="215" rx="14" fill="#FDFBF7" stroke="#E6DFD5"/>
+    <circle cx="210" cy="126" r="66" fill="#EBF0F5" stroke="#3D5A80" stroke-width="2.5"/><text x="210" y="96" text-anchor="middle" font-size="14" font-weight="800" fill="#3D5A80">RA</text>
+    <circle cx="360" cy="112" r="70" fill="#FDECE8" stroke="#C85A44" stroke-width="2.5"/><text x="355" y="80" text-anchor="middle" font-size="14" font-weight="800" fill="#C85A44">LA</text>
+    <path d="M428 84 Q515 55 510 112 Q512 150 428 134 Z" fill="#FEF3E6" stroke="#C2610C" stroke-width="2.5"/><text x="478" y="112" text-anchor="middle" font-size="12" font-weight="800" fill="#C2610C">LAA</text>
+    <rect x="422" y="82" width="16" height="54" rx="5" fill="${mode===2?'#4F6F52':'#6B4E71'}" stroke="#2D2522" stroke-width="2"/>
+    ${mode===1?'<path d="M80 218 L210 126 L422 109" fill="none" stroke="#2D2522" stroke-width="4" class="flow-dash"/>':''}
+    ${mode===2?'<line x1="420" y1="80" x2="420" y2="138" stroke="#4F6F52" stroke-width="5"/><text x="530" y="64" font-size="11.5" font-weight="800" fill="#4F6F52">45–90 天內皮化完成</text>':''}
+    ${mode===3?'<circle cx="412" cy="108" r="14" fill="#C85A44"/><text x="535" y="182" font-size="12" font-weight="900" fill="#C85A44">⚠ DRT 裝置相關血栓</text>':''}
+    ${mode===4?'<line x1="422" y1="138" x2="462" y2="132" stroke="#C2610C" stroke-width="4" class="flow-dash"/><text x="535" y="182" font-size="12" font-weight="900" fill="#C2610C">⚠ PDL 邊緣殘餘滲漏</text>':''}
+  `;
+  const m = { 1:['1. 置放路徑','經 IVC → RA → 穿刺心房中膈 → LA → 左心耳開口釋放封堵器。'], 2:['2. 內皮化窗口','術後須短期 DOAC/Warfarin 或 DAPT，直到內皮化完成。'], 3:['3. DRT 裝置血栓','CHAMPION-AF 4 個月 DRT 4.8%；術後 45–90d/4m 追蹤 TEE/CT。'], 4:['4. PDL 殘餘滲漏','明顯 PDL 仍可能形成血栓，不可輕停 OAC。'] }[mode];
+  document.getElementById('laaoT').textContent = m[0]; document.getElementById('laaoD').textContent = m[1];
+}
+
+/* ===== 4C-AF ===== */
+function calc4C() {
+  const v = Array.from(document.querySelectorAll('.c4:checked')).map(x => x.value);
+  const out = [];
+  if (v.includes('1')) out.push('• 修正順從性 / 隨餐服用 / 考慮 BID→QD。');
+  if (v.includes('2')) out.push('• 調回標準足量、排除誘導劑；低 TTR 轉 DOAC。');
+  if (v.includes('3')) out.push('• 針對競爭病因（血管狹窄/APS→Warfarin/CAT→LMWH）。');
+  if (v.includes('4')) out.push('• 確認無活動性 LAA 血栓後，跨科評估輔助性 LAAO（+續用 OAC）；<strong>Asundexian 禁用於 AF！</strong>');
+  document.getElementById('c4Out').innerHTML = out.length ? out.join('<br>') : '勾選左側查核發現，即時產生建議處置方向。';
+}
+
+/* ===== INIT ===== */
+window.onload = function() {
+  const h = /^#p(\d+)$/.exec(location.hash);
+  buildNav();
+  renderCoag();
+  renderPltSvg();
+  setFib('eq');
+  calcPcc(); calcUfh(); calcLmwh();
+  calcOp();
+  calcCg(); calcRca();
+  setPci('acs_std');
+  loadEx('C'); // DEFAULT Example C on open!
+  calcBos();
+  setLaao(1);
+  setPltStep(1);
+  if (h) goSlide(+h[1] - 1, false);
+  syncUI(); fitSlide();
+  const dock = document.querySelector('.dock');
+  new ResizeObserver(() => { document.documentElement.style.setProperty('--dock-h', dock.offsetHeight + 'px'); }).observe(dock);
+  window.addEventListener('resize', fitSlide);
+  window.addEventListener('hashchange', () => { const m = /^#p(\d+)$/.exec(location.hash); if (m) goSlide(+m[1] - 1); });
+  window.addEventListener('afterprint', fitSlide);
+};
+</script>
+</body>
+</html>
