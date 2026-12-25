@@ -257,7 +257,14 @@
   }
   .svg-node { cursor: pointer; transition: filter .15s; }
   .svg-node:hover rect, .svg-node:hover circle { filter: brightness(0.95); }
-  .svg-node.sel rect, .svg-node.sel circle { stroke: #C2610C !important; stroke-width: 3.5 !important; }
+  /* 選取的靶點：亮黃底、粗橘框、外光暈並脈動；其餘方框淡化 */
+  .svg-box svg { overflow: visible; }
+  .svg-node { transition: opacity .2s; }
+  .svg-node.sel rect, .svg-node.sel circle { fill: #FFE169 !important; stroke: #FF5A00 !important; stroke-width: 7 !important; }
+  .svg-node.sel text { fill: #2D2522 !important; }
+  .svg-node.sel { filter: drop-shadow(0 0 7px rgba(255,106,0,.95)); animation: nodePulse 1.1s ease-in-out infinite; }
+  .svg-box svg:has(.svg-node.sel) .svg-node:not(.sel) { opacity: .38; }
+  @keyframes nodePulse { 50% { filter: drop-shadow(0 0 16px rgba(255,106,0,1)); } }
   .flow-dash { stroke-dasharray: 7 5; animation: dashMove 1.1s linear infinite; }
   @keyframes dashMove { to { stroke-dashoffset: -24; } }
 
