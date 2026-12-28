@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>血液凝固機轉、抗栓藥物與跨情境臨床決策｜60 分鐘互動簡報 v3.1</title>
+<title>血液凝固機轉、抗栓藥物與跨情境臨床決策｜60 分鐘互動簡報 v3.2</title>
 <style>
   :root {
     --bg: #FDFBF7;
@@ -57,7 +57,7 @@
   }
   .seg {
     height: 100%; border-right: 1px solid rgba(255,255,255,0.6);
-    cursor: pointer; opacity: 0.42; transition: opacity .15s, transform .15s;
+    min-width: 10px; cursor: pointer; opacity: 0.42; transition: opacity .15s, transform .15s;
   }
   .seg.passed { opacity: 0.85; }
   .seg.active { opacity: 1; transform: scaleY(1.25); box-shadow: inset 0 0 0 1.5px var(--text); z-index: 2; }
@@ -437,14 +437,14 @@
 <body>
 
 <!-- 27-Segment Top Progress Bar -->
-<nav class="seg-bar" id="segBar" aria-label="27 頁時間進度條"></nav>
+<nav class="seg-bar" id="segBar" aria-label="頁面時間進度條"></nav>
 
 <!-- Top Header Bar -->
 <header class="topbar">
   <div class="tb-grp">
     <button class="btn btn-xs" onclick="toggleSidebar()" title="開關左側目錄">☰ 目錄</button>
     <span class="app-title">抗血栓治療全攻略</span>
-    <span class="v3-badge">v3.1｜三合一風險解釋升級版</span>
+    <span class="v3-badge">v3.2｜三合一風險解釋升級版</span>
     <button class="btn btn-xs btn-amber" onclick="goSlide(21)">🧮 直達三合一風險計算器 (P.22)</button>
   </div>
   <div class="tb-grp">
@@ -469,7 +469,7 @@
   <aside class="sidebar" id="sidebar">
     <div class="sb-head">
       <div style="display:flex;justify-content:space-between;align-items:center;">
-        <strong class="sm">隨時跳轉目錄（27 頁 / 60 分）</strong>
+        <strong class="sm">隨時跳轉目錄（27 頁＋附錄 / 60 分）</strong>
         <button class="btn btn-xs" onclick="toggleSidebar()">收合</button>
       </div>
       <input class="sb-search" id="sbSearch" type="text" placeholder="搜尋標題、章節或關鍵字..." oninput="renderSidebar()" />
@@ -481,10 +481,10 @@
   <main class="stage">
 
     <!-- ==================== P.1 封面 ==================== -->
-    <section class="slide active" data-ch="Ch1" data-chname="Ch1 導論與議程" data-color="#5C4F4A" data-title="封面：60 分鐘全攻略 v3.1" data-dur="1" data-cum="1" data-notes="歡迎各位跨專科同仁蒞臨！本場為 v3.1 全新升級版本，共 27 頁精準配置 60.0 分鐘。右上角與封面皆提供「直達三合一風險計算器 (P.22)」一鍵跳轉，並內建 4 大原生 SVG 動態機轉圖與 6+ 臨床試算工具。">
+    <section class="slide active" data-ch="Ch1" data-chname="Ch1 導論與議程" data-color="#5C4F4A" data-title="封面：60 分鐘全攻略 v3.2" data-dur="1" data-cum="1" data-notes="歡迎各位跨專科同仁蒞臨！本場為 v3.2 全新升級版本，共 27 頁精準配置 60.0 分鐘。右上角與封面皆提供「直達三合一風險計算器 (P.22)」一鍵跳轉，並內建 4 大原生 SVG 動態機轉圖與 6+ 臨床試算工具。">
       <div class="cover">
         <div class="row" style="margin-bottom:10px;">
-          <span class="v3-badge" style="font-size:12.5px;padding:4px 12px;">v3.1｜三合一風險解釋升級版</span>
+          <span class="v3-badge" style="font-size:12.5px;padding:4px 12px;">v3.2｜三合一風險解釋升級版</span>
           <span class="tag t-slate" style="font-size:12px;">完全離線單檔 HTML</span>
         </div>
         <h1 style="font-size:clamp(26px,3.5vw,44px);font-weight:900;margin:6px 0 10px;line-height:1.2;">
@@ -494,7 +494,7 @@
           生理止血與 2025–2026 新藥法規｜大出血逆轉試算｜非心臟手術停藥與橋接｜CKD / 透析 / CRRT｜GIB / ICH 重啟｜檢驗陷阱｜AF+PCI 降階｜三合一風險解釋儀表板｜LAAO 與 4C-AF 突破性中風
         </p>
         <div class="row" style="margin-bottom:18px;">
-          <span class="tag t-amber">27 頁完整簡報</span>
+          <span class="tag t-amber">27 頁＋2 頁附錄</span>
           <span class="tag t-slate">60 分鐘精準配置</span>
           <span class="tag t-sage">4 大互動 SVG 機轉圖</span>
           <span class="tag t-coral">6+ 臨床試算與檢核工具</span>
@@ -509,7 +509,7 @@
     </section>
 
     <!-- ==================== P.2 議程 ==================== -->
-    <section class="slide" data-ch="Ch1" data-chname="Ch1 導論與議程" data-color="#5C4F4A" data-title="60 分鐘議程總覽與 2025–2026 更新" data-dur="1" data-cum="2" data-notes="點擊任意章節卡即可直達該章節首頁。右側列出 2025–2026 年改寫臨床實務的四大里程碑：Andexxa 撤證、Asundexian 核准、CLOSURE-AF / CHAMPION-AF 數據與 2026 APHRS 指引。">
+    <section class="slide" data-ch="Ch1" data-chname="Ch1 導論與議程" data-color="#5C4F4A" data-title="60 分鐘議程總覽與 2025–2026 更新" data-dur="1" data-cum="2" data-notes="點擊任意章節卡即可直達該章節首頁。右側列出 2025–2026 年改寫臨床實務的里程碑：Andexxa 撤證、Asundexian 核准、CLOSURE-AF / CHAMPION-AF 數據、2026 APHRS 指引與 2026 ACC DOAC 科學聲明（附錄 P.28–29）。">
       <div class="s-hdr">
         <div><div class="s-kick">CH1・AGENDA (2 MIN)</div><h2 class="s-title">60 分鐘議程總覽與 2025–2026 關鍵更新預告</h2></div>
         <span class="s-time num">1 min（累計 02:00）</span>
@@ -522,7 +522,7 @@
           <div class="card slate" role="button" tabindex="0" style="cursor:pointer;" onclick="goSlide(13)"><h4>Ch5 CKD、透析與 CRRT (7m)</h4><div class="xs muted">P.14–16｜CG CrCl・RCA 中毒換算器</div></div>
           <div class="card coral" role="button" tabindex="0" style="cursor:pointer;" onclick="goSlide(16)"><h4>Ch6 大出血穩定後重啟矩陣 (5m)</h4><div class="xs muted">P.17–18｜GIB（天）vs ICH（週）</div></div>
           <div class="card slate" role="button" tabindex="0" style="cursor:pointer;" onclick="goSlide(18)"><h4>Ch7 凝血檢驗判讀陷阱 (5m)</h4><div class="xs muted">P.19–20｜7 大床邊誤判翻牌演練</div></div>
-          <div class="card sage" role="button" tabindex="0" style="cursor:pointer;" onclick="goSlide(20)"><h4>Ch8 AF+PCI、三合一風險與 LAAO (12m)</h4><div class="xs muted">P.21–25｜動態降階・<strong>v3.1 風險計算器</strong>・SVG#4</div></div>
+          <div class="card sage" role="button" tabindex="0" style="cursor:pointer;" onclick="goSlide(20)"><h4>Ch8 AF+PCI、三合一風險與 LAAO (12m)</h4><div class="xs muted">P.21–25｜動態降階・<strong>v3.2 風險計算器</strong>・SVG#4</div></div>
           <div class="card amber" role="button" tabindex="0" style="cursor:pointer;" onclick="goSlide(25)"><h4>Ch9 突破性中風與總結 (4m)</h4><div class="xs muted">P.26–27｜4C-AF 檢核・Take-Home</div></div>
         </div>
         <div style="display:flex;flex-direction:column;gap:8px;">
@@ -530,6 +530,7 @@
           <div class="card plum xs"><span class="tag t-plum">2026-11 FDA</span><h4 style="margin-top:4px;">Asundexian (FXIa)</h4>OCEANIC-STROKE 降非心因中風 6.2% vs 8.4%。<strong>未核准用於 AF！</strong></div>
           <div class="card white xs" style="border-color:var(--border-strong);"><span class="tag t-slate">2026 NEJM</span><h4 style="margin-top:4px;">CLOSURE-AF &amp; CHAMPION-AF</h4>CLOSURE-AF 未達非劣效；CHAMPION-AF 缺血中風 3.2% vs 2.0%（3 年）、DRT 4.8%。</div>
           <div class="card sage xs"><span class="tag t-sage">2026 APHRS</span><h4 style="margin-top:4px;">亞太 AF 指引</h4>維持保留性別之 <strong>CHA₂DS₂-VASc</strong>（Class I, A）。</div>
+          <div class="card amber xs" role="button" tabindex="0" style="cursor:pointer;" onclick="goSlide(27)"><span class="tag t-amber">2026 JACC</span><h4 style="margin-top:4px;">ACC DOAC 科學聲明 → 附錄 P.28–29</h4>VTE 劑量、COBRRA、特殊族群與重啟時機速查。</div>
         </div>
       </div>
     </section>
@@ -670,7 +671,7 @@
         <div class="card plum xs">
           <span class="tag t-plum">2026-11 FDA 核准</span>
           <h4 style="margin-top:4px;">Factor XIa 抑制劑：Asundexian (Sunharbo)</h4>
-          中國 2026/10、FDA 2026/11 核准。<strong>OCEANIC-STROKE</strong> (NEJM 2026, N=12,327)：非心因中風/高危 TIA 復發 <strong>6.2% vs 8.4%</strong> (HR 0.74)，大出血 1.9% vs 1.7%，GI 2.7 vs 2.1/100 py。<strong>未核准用於 AF！</strong><br>Milvexian (LIBREXIA-STROKE 2026/12) 未達優效；Abelacimab 開發中。
+          中國 2026/10、FDA 2026/11 核准。<strong>OCEANIC-STROKE</strong> (NEJM 2026, N=12,327)：非心因中風/高危 TIA 復發 <strong>6.2% vs 8.4%</strong> (HR 0.74)，大出血 1.9% vs 1.7%，GI 2.7 vs 2.1/100 py。<strong>未核准用於 AF！</strong><br>Milvexian (LIBREXIA-STROKE 2026/12) 未達優效。<strong>OCEANIC-AF</strong>：Asundexian vs Apixaban，中風/栓塞 <strong>1.3% vs 0.4%</strong> (HR 3.79)，提前終止。Abelacimab（AZALEA-TIMI 71）出血較 Rivaroxaban 低 62–69%，試驗未驗證中風療效。
         </div>
       </div>
     </section>
@@ -729,7 +730,7 @@
             <tr><td><strong>Warfarin</strong></td><td><strong>4F-PCC + Vit K₁</strong></td><td>INR 2–&lt;4: 25 / 4–6: 35 / &gt;6: 50 U/kg + Vit K₁ 5–10 mg IV</td><td>15–30 分複驗 INR</td></tr>
             <tr><td><strong>UFH / LMWH</strong></td><td><strong>Protamine sulfate</strong></td><td>UFH 完全；LMWH 僅部分 ~60%（單次上限 50 mg ≥10 分）</td><td>防魚類/NPH 過敏</td></tr>
             <tr class="hl-g"><td><strong>Dabigatran</strong></td><td><strong>Idarucizumab 5 g IV</strong></td><td>2×2.5 g 連續推注</td><td><strong>HD 清除 50–60%</strong></td></tr>
-            <tr class="hl-a"><td><strong>FXa DOAC</strong></td><td><strong>4F-PCC（標準）</strong></td><td>25–50 U/kg（或固定 2000 U）</td><td><strong>Andexxa 撤證</strong>；HD 無效</td></tr>
+            <tr class="hl-a"><td><strong>FXa DOAC</strong></td><td><strong>4F-PCC（標準）</strong>；替代 aPCC</td><td>25–50 U/kg（或固定 2000 U）</td><td><strong>Andexxa 撤證</strong>；HD 無效</td></tr>
             <tr><td><strong>Citrate (CRRT)</strong></td><td>IV 補充鈣離子</td><td>停滴並依全身 iCa 補鈣</td><td>肝衰防中毒</td></tr>
           </tbody>
         </table>
@@ -871,7 +872,7 @@
           <thead><tr><th>藥物</th><th>腎排 / HD 清除</th><th>CKD 1–3 (≥30)</th><th>CKD 4 (15–29)</th><th>CKD 5 / HD (&lt;15)</th></tr></thead>
           <tbody>
             <tr><td><strong>Warfarin</strong></td><td>低 / 不清除</td><td>INR 2.0–3.0</td><td>INR 2.0–3.0</td><td>傳統標準（防 ARN/Calciphylaxis）</td></tr>
-            <tr class="hl-a"><td><strong>Apixaban</strong></td><td>~27% / 極低</td><td>5 mg BID（3 項條件符合 2 項→2.5）</td><td>趨近保守評估</td><td><strong>FDA: 5/2.5 mg BID (PK)</strong>｜<strong>EMA: 避免</strong></td></tr>
+            <tr class="hl-a"><td><strong>Apixaban</strong></td><td>~27% / 極低</td><td>5 mg BID（3 項條件符合 2 項→2.5）</td><td><strong>FDA: 5/2.5 mg BID</strong>｜<strong>EMA: 2.5 mg BID</strong></td><td><strong>FDA: 5/2.5 mg BID (PK)</strong>｜<strong>EMA: 避免</strong></td></tr>
             <tr class="hl-a"><td><strong>Rivaroxaban</strong></td><td>36% / 低</td><td>&gt;50: 20；30–50: 15</td><td>AF: 15 mg 晚餐</td><td>多避免（FDA PK 15 mg）</td></tr>
             <tr class="hl-r"><td><strong>Edoxaban</strong></td><td>~50% / 低</td><td><strong>CrCl&gt;95 AF 禁</strong>；30–50: 30</td><td>30 mg QD</td><td><strong>禁用</strong></td></tr>
             <tr class="hl-r"><td><strong>Dabigatran</strong></td><td><strong>80% / HD 50–60%</strong></td><td>150/110 BID</td><td>FDA 75 PK / EMA 禁</td><td><strong>禁用</strong></td></tr>
@@ -881,7 +882,7 @@
           </tbody>
         </table>
       </div>
-      <div class="card sage xs"><strong>決策順序：</strong>CKD 1–3 DOAC 首選｜CKD 4 Apixaban 或 Warfarin｜CKD 5/HD <strong>先問該不該用（SDM 可不抗凝）</strong>；確須用：Warfarin 或（美 FDA 轄區）Apixaban。</div>
+      <div class="card sage xs"><strong>決策順序：</strong>CKD 1–3 DOAC 首選｜CKD 4 <strong>Apixaban 優先</strong>（ACC 2026）或 Warfarin｜CKD 5/HD <strong>先問該不該用（SDM 可不抗凝）</strong>；確須用：Warfarin 或（美 FDA 轄區）Apixaban，<strong>劑量依仿單、勿自行再減</strong>。</div>
     </section>
 
     <!-- ==================== P.16 CRRT + RCA 換算器 ==================== -->
@@ -931,7 +932,7 @@
           <thead><tr><th>類別 / 風險</th><th>建議重啟時機</th><th>實證與處置重點</th></tr></thead>
           <tbody>
             <tr class="hl-r"><td><strong>OAC 極高風險</strong>（機械二尖瓣、近 3 月中風/VTE）</td><td>Warf <strong>3–5 天</strong>（極端 48–72h）/ DOAC <strong>3–7 天</strong></td><td>確認內視鏡止血與 Hb 穩定；上 GI 必併 PPI</td></tr>
-            <tr><td><strong>OAC 中風險</strong></td><td>多於 <strong>7–14 天內</strong>恢復</td><td>高 GI 風險考量換 Apixaban</td></tr>
+            <tr><td><strong>OAC 中風險</strong></td><td>多於 <strong>7–14 天內</strong>恢復</td><td>ACC 2026：止血後 7–14 天可考慮；優先 Apixaban，或 Dabigatran 110 mg BID</td></tr>
             <tr><td><strong>難控病灶 / Angiodysplasia</strong></td><td>延至 <strong>≥14 天以上</strong></td><td>積極內視鏡根治，或評估 <strong>LAAO</strong></td></tr>
             <tr class="hl-g"><td><strong>Aspirin / SAPT 二級預防</strong></td><td>Aspirin <strong>0–3 天</strong> / P2Y₁₂ <strong>1–5 天</strong></td><td><strong>Sung 2010 RCT：</strong>8 週死亡率 <strong>1.3% vs 12.9%</strong></td></tr>
             <tr class="hl-a"><td><strong>DAPT 近期支架 (&lt;1–3 月)</strong></td><td>Aspirin 不停；P2Y₁₂ 停 <strong>≤5 天</strong></td><td>搭配 <strong>Pantoprazole / Rabeprazole</strong></td></tr>
@@ -953,7 +954,7 @@
           <thead><tr><th>適應症 / 位置</th><th>建議重啟時機</th><th>實證與替代方案</th></tr></thead>
           <tbody>
             <tr class="hl-r"><td><strong>MHV 機械瓣膜</strong></td><td>Warfarin <strong>1–2 週</strong></td><td>DOAC 禁用；跨科逐案權衡</td></tr>
-            <tr><td><strong>AF 深部 / 高血壓性 ICH</strong></td><td>AHA <strong>7–8 週</strong> / ESC 4–8 週</td><td>首選 <strong>DOAC</strong></td></tr>
+            <tr><td><strong>AF 深部 / 高血壓性 ICH</strong></td><td>AHA/ASA <strong>7–8 週</strong>；ACC 2026、ESC <strong>4–8 週</strong></td><td>首選 <strong>DOAC</strong>。6 RCT（N=798）：缺血中風 <strong>RR 0.20</strong>，但復發 ICH <strong>RR 3.14</strong>；90 天死亡無差異</td></tr>
             <tr class="hl-r"><td><strong>AF 腦葉型 / 疑似 CAA</strong></td><td><strong>原則上避免長期 OAC</strong></td><td>ENRICH-AF 暫停腦葉/cSAH；優先 <strong>LAAO</strong></td></tr>
             <tr><td><strong>急性 VTE</strong></td><td>預防 <strong>24–48h</strong> / 治療 <strong>2–4 週</strong></td><td>無法抗凝之近端 DVT/PE 先置可回收 <strong>IVC filter</strong></td></tr>
             <tr class="hl-g"><td><strong>抗血小板二級 SAPT</strong></td><td><strong>2–4 週</strong></td><td><strong>RESTART 試驗：</strong>HR 0.51 / 延伸 0.87</td></tr>
@@ -1037,11 +1038,11 @@
       </div>
     </section>
 
-    <!-- ==================== P.22 ★★★ CORE v3.1: 三合一即時風險計算器 ==================== -->
-    <section class="slide" id="slide22" data-ch="Ch8" data-chname="Ch8 AF+PCI、風險與 LAAO" data-color="#C2610C" data-title="三合一即時風險計算器與數字解釋 (v3.1)" data-dur="3.5" data-cum="50" data-notes="【v3.1 核心升級】預設自動載入「範例 C｜68 歲男 AF 併 ACS/PCI 雙抗」，無須額外點擊即可看到三個分數的完整數字解釋、堆疊長條圖、三指引差異與 CKD/HD 警示。可點擊「全螢幕專注計算模式」大畫面操作。">
+    <!-- ==================== P.22 ★★★ CORE v3.2: 三合一即時風險計算器 ==================== -->
+    <section class="slide" id="slide22" data-ch="Ch8" data-chname="Ch8 AF+PCI、風險與 LAAO" data-color="#C2610C" data-title="三合一即時風險計算器與數字解釋 (v3.2)" data-dur="3.5" data-cum="50" data-notes="【v3.2 核心升級】預設自動載入「範例 C｜68 歲男 AF 併 ACS/PCI 雙抗」，無須額外點擊即可看到三個分數的完整數字解釋、堆疊長條圖、三指引差異與 CKD/HD 警示。可點擊「全螢幕專注計算模式」大畫面操作。">
       <div class="s-hdr">
         <div>
-          <div class="row"><span class="s-kick">CH8・CORE v3.1 UPGRADE</span><span class="v3-badge">v3.1 升級：即時數字解釋引擎</span></div>
+          <div class="row"><span class="s-kick">CH8・CORE v3.2 UPGRADE</span><span class="v3-badge">v3.2 升級：即時數字解釋引擎</span></div>
           <h2 class="s-title">三合一即時風險計算器（CHA₂DS₂-VASc/VA・HAS-BLED・DOAC Score）</h2>
         </div>
         <div class="row">
@@ -1254,7 +1255,7 @@
           </tbody>
         </table>
       </div>
-      <div class="xs muted">＊CATALYST 預計 2029 完成；COMPARE-LAAO / ASAP-TOO 因收案緩慢提前終止。</div>
+      <div class="xs muted">＊CATALYST 預計 2029 完成；COMPARE-LAAO / ASAP-TOO 因收案緩慢提前終止。術後抗栓：ADALA（N=90 提前終止）低劑量 Apixaban 較 DAPT 少 DRT 與出血，最佳方案未定。</div>
     </section>
 
     <!-- ==================== P.26 4C-AF 突破性中風 ==================== -->
@@ -1274,7 +1275,7 @@
         <div class="card white xs" id="c4Out">勾選左側查核發現，即時產生建議處置方向。</div>
       </div>
       <div class="card slate xs">
-        <strong>轉換紅線：</strong>無原因盲目換藥無 RCT 優效、<strong>勿經驗性加 Aspirin</strong>｜Warfarin 低 TTR → DOAC｜APS/MHV → Warfarin｜CAT → LMWH｜<strong>Asundexian 禁用於 AF</strong>｜輔助 LAAO（STR-OAC LAAO 2.8% vs 8.9%/py 觀察性，待 ELAPSE）須排除活動性 LAA 血栓並續用 OAC。
+        <strong>轉換紅線：</strong>無原因盲目換藥無 RCT 優效、<strong>勿經驗性加 Aspirin</strong>｜Warfarin 低 TTR → DOAC｜APS/MHV → Warfarin｜癌症相關 VTE → <strong>多數 DOAC 優先（Apixaban 證據最強）</strong>，泌尿／消化道管腔／婦癌、CrCl &lt;30 或交互作用 → LMWH｜<strong>Asundexian 禁用於 AF</strong>｜輔助 LAAO（STR-OAC LAAO 2.8% vs 8.9%/py 觀察性，待 ELAPSE）須排除活動性 LAA 血栓並續用 OAC。
       </div>
     </section>
 
@@ -1293,12 +1294,67 @@
         <div class="card white" style="border:2px solid var(--amber);"><strong>6. LAAO 與 4C-AF：</strong>LAAO 未取代 DOAC；Asundexian <strong>禁用於 AF</strong>。</div>
       </div>
       <div class="card white xs">
-        <strong>主要參考指引：</strong>ACC/AHA/ACCP/HRS 2023 AF｜ESC 2023 ACS / 2024 AF｜<strong>APHRS 2026 AF</strong>｜CHEST 2022 圍術期｜KDIGO｜AHA/ASA 2022 ICH｜ESGE 2021 / ACG-CAG 2022 GIB｜ASRA 區域麻醉指引。
+        <strong>主要參考指引：</strong>ACC/AHA/ACCP/HRS 2023 AF｜ESC 2023 ACS / 2024 AF｜<strong>APHRS 2026 AF</strong>｜<strong>ACC 2026 DOAC 科學聲明</strong>（共識，非指引分級）｜CHEST 2022 圍術期｜KDIGO｜AHA/ASA 2022 ICH｜ESGE 2021 / ACG-CAG 2022 GIB｜ASRA 區域麻醉指引。
       </div>
       <div class="row" style="justify-content:center;margin-top:8px;">
         <button class="btn btn-amber" onclick="goSlide(21)">🧮 重返三合一風險計算器 (P.22)</button>
+        <button class="btn" onclick="goSlide(27)">📎 附錄：DOAC 劑量與情境速查 (P.28–29)</button>
         <button class="btn" onclick="goSlide(0)">🏠 回到封面 (P.1)</button>
       </div>
+    </section>
+
+    <!-- ==================== P.28 附錄 A ==================== -->
+    <section class="slide" data-ch="附錄" data-chname="附錄 2026 ACC DOAC 科學聲明" data-color="#3D5A80" data-title="附錄 A：DOAC 劑量｜AF 與 VTE 不可混用" data-dur="0" data-cum="60" data-notes="備用頁，不計入 60 分鐘。重點：VTE 起始劑量與 AF 不同；Rivaroxaban 15 mg QD 是 AF 腎功能調整劑量，不是 VTE 治療劑量。COBRRA 證明的是出血較少，不是療效較好。">
+      <div class="s-hdr">
+        <div><div class="s-kick">APPENDIX A・2026 ACC SCIENTIFIC STATEMENT</div><h2 class="s-title">DOAC 劑量對照：AF 與 VTE 的劑量不可互相照搬</h2></div>
+        <span class="s-time num">附錄・不計時</span>
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>藥物</th><th>AF 標準劑量</th><th>急性 VTE 起始</th><th>VTE 維持（治療期）</th><th>延長治療</th></tr></thead>
+          <tbody>
+            <tr class="hl-g"><td><strong>Apixaban</strong></td><td>5 mg BID（3 項符合 2 項→2.5）</td><td><strong>10 mg BID × 7 天</strong></td><td>5 mg BID</td><td>2.5 或 5 mg BID</td></tr>
+            <tr class="hl-a"><td><strong>Rivaroxaban</strong></td><td>20 mg QD 隨餐（CrCl ≤50→15）</td><td><strong>15 mg BID × 21 天</strong></td><td>20 mg QD</td><td>10 mg QD</td></tr>
+            <tr><td><strong>Edoxaban</strong></td><td>60 mg QD（CrCl 15–50→30）</td><td>先肝素類 <strong>≥5 天</strong></td><td>60 mg QD</td><td>無延長治療 RCT</td></tr>
+            <tr><td><strong>Dabigatran</strong></td><td>150 mg BID（部分地區另有 110）</td><td>先肝素類 <strong>≥5 天</strong></td><td>150 mg BID</td><td>150 mg BID（未測減量）</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card coral sm"><strong>最常見錯誤：</strong>把 AF 的 Rivaroxaban 15 mg QD 用在 VTE。這在 AF 是腎功能調整劑量，<strong>在 VTE 不是有效的治療劑量</strong>。</div>
+      <div class="g3 xs">
+        <div class="card sage"><h4>急性 VTE：Apixaban 出血較少</h4><strong>COBRRA</strong>（NEJM 2026, N=2,760，3 個月）臨床相關出血 <strong>3.3% vs 7.1%</strong>（RR 0.46，95% CI 0.33–0.65）。此為<strong>出血</strong>證據，非療效優越。</div>
+        <div class="card amber"><h4>延長治療：減量的取捨</h4><strong>RENOVE</strong>（N=2,768，5 年）復發 2.2% vs 1.8%，<strong>未達非劣性</strong>；相關出血 9.9% vs 15.2%。<br><strong>API-CAT</strong>（癌症, N=1,766）減量<strong>達非劣性</strong>：復發 2.1% vs 2.8%、出血 12.1% vs 15.6%。</div>
+        <div class="card slate"><h4>仍應用 VKA</h4>機械瓣膜、中重度風濕性二尖瓣狹窄（<strong>INVICTUS</strong>：Rivaroxaban 死亡較多）、高風險 APS（三陽性、動脈血栓、小血管/器官侵犯、合併瓣膜病）；單一抗體陽性的 VTE 也優先 VKA。</div>
+      </div>
+      <div class="xs muted">來源：Kumbhani DJ, et al. JACC 2026;88:1255–83（科學聲明，屬共識建議，用以補充而非取代指引）；COBRRA NEJMoa2510703；RENOVE Lancet 2025;405；API-CAT NEJMoa2416112；INVICTUS NEJMoa2209051。處方前請核對台灣仿單與健保規定。</div>
+    </section>
+
+    <!-- ==================== P.29 附錄 B ==================== -->
+    <section class="slide" data-ch="附錄" data-chname="附錄 2026 ACC DOAC 科學聲明" data-color="#3D5A80" data-title="附錄 B：DOAC 特殊情境速查（互動）" data-dur="0" data-cum="60" data-notes="備用頁，適合 Q&A 使用。點選情境即顯示建議、依據與注意事項。內容依 2026 ACC 科學聲明與原始試驗；聲明屬共識建議，非指引分級。">
+      <div class="s-hdr">
+        <div><div class="s-kick">APPENDIX B・INTERACTIVE SCENARIO FINDER</div><h2 class="s-title">DOAC 特殊情境速查：點選情境看建議、依據與注意事項</h2></div>
+        <span class="s-time num">附錄・不計時</span>
+      </div>
+      <div class="row" data-pick="acc"><span class="xs" style="font-weight:800;color:var(--slate);">病人特性：</span>
+        <button class="btn btn-sm on" onclick="setAcc('liver')">肝病</button>
+        <button class="btn btn-sm" onclick="setAcc('ckd')">CKD 4–5／透析</button>
+        <button class="btn btn-sm" onclick="setAcc('frail')">衰弱高齡</button>
+        <button class="btn btn-sm" onclick="setAcc('obese')">BMI ≥40／減重術後</button>
+        <button class="btn btn-sm" onclick="setAcc('bleed')">既往出血</button>
+        <button class="btn btn-sm" onclick="setAcc('cancer')">癌症相關 VTE</button>
+      </div>
+      <div class="row" data-pick="acc"><span class="xs" style="font-weight:800;color:var(--coral);">臨床時機：</span>
+        <button class="btn btn-sm" onclick="setAcc('stroke')">缺血中風後何時開始</button>
+        <button class="btn btn-sm" onclick="setAcc('ich')">ICH 後何時重啟</button>
+        <button class="btn btn-sm" onclick="setAcc('abl')">AF 電燒後停藥</button>
+        <button class="btn btn-sm" onclick="setAcc('scaf')">裝置偵測 AF</button>
+      </div>
+      <div class="card slate"><h3 id="accT" style="font-size:18px;"></h3><div id="accR" class="sm"></div></div>
+      <div class="g2">
+        <div class="card white sm"><strong style="color:var(--sage);">依據</strong><div id="accE"></div></div>
+        <div class="card amber sm"><strong style="color:var(--amber);">注意</strong><div id="accN"></div></div>
+      </div>
+      <div class="xs muted">來源：2026 ACC DOAC 科學聲明（JACC 2026;88:1255–83，共識建議）與各原始試驗。處方前請核對台灣仿單。</div>
     </section>
 
   </main>
@@ -1314,7 +1370,7 @@
 <div class="modal" id="ovModal" onclick="if(event.target===this) toggleOverview(false)">
   <div class="modal-box">
     <div class="modal-hdr">
-      <strong>全頁縮圖總覽（27 頁・60.0 分鐘）</strong>
+      <strong>全頁縮圖總覽（27 頁・60.0 分鐘＋附錄 2 頁）</strong>
       <input class="sb-search" id="ovSearch" type="text" placeholder="搜尋頁面..." style="width:220px;" oninput="renderOverview()" />
       <button class="btn btn-xs" onclick="toggleOverview(false)">關閉 (Esc)</button>
     </div>
@@ -1336,7 +1392,7 @@
   </div>
   <div class="dock-grp">
     <select class="dock-sel" id="dockSel" onchange="goSlide(parseInt(this.value,10));this.blur()" aria-label="跳至頁面"></select>
-    <input class="dock-inp num" id="dockInp" type="number" min="1" max="27" placeholder="頁碼" onkeydown="if(event.key==='Enter') jumpInp()" />
+    <input class="dock-inp num" id="dockInp" type="number" min="1" max="29" placeholder="頁碼" onkeydown="if(event.key==='Enter') jumpInp()" />
     <button class="btn btn-xs" onclick="jumpInp()">Go</button>
   </div>
   <div class="dock-grp ch-pills-wrap">
@@ -1349,6 +1405,7 @@
     <button class="ch-pill" onclick="goSlide(20)">AF+PCI</button>
     <button class="ch-pill" onclick="goSlide(21)">風險/LAAO</button>
     <button class="ch-pill" onclick="goSlide(25)">4C-AF</button>
+    <button class="ch-pill" onclick="goSlide(27)">附錄</button>
   </div>
 </footer>
 
@@ -1432,10 +1489,10 @@ function syncUI() {
   document.querySelectorAll('.sb-item').forEach(el => {
     el.classList.toggle('active', parseInt(el.dataset.i, 10) === cur);
   });
-  document.getElementById('notesMeta').textContent = `P.${cur+1}/${TOTAL}｜${s.dataset.title}｜建議 ${s.dataset.dur} 分鐘（累計目標 ${fmt(parseFloat(s.dataset.cum)*60)}）`;
+  document.getElementById('notesMeta').textContent = `P.${cur+1}/${TOTAL}｜${s.dataset.title}｜${+s.dataset.dur ? `建議 ${s.dataset.dur} 分鐘（累計目標 ${fmt(parseFloat(s.dataset.cum)*60)}）` : '附錄，不計入 60 分鐘'}`;
   document.getElementById('notesTxt').textContent = s.dataset.notes || '';
   document.querySelector('.sb-item.active')?.scrollIntoView({ block: 'nearest' });
-  const starts = [2, 7, 10, 13, 16, 18, 20, 21, 25];
+  const starts = [2, 7, 10, 13, 16, 18, 20, 21, 25, 27];
   const on = starts.filter(x => x <= cur).length - 1;
   document.querySelectorAll('.ch-pill').forEach((el, i) => el.classList.toggle('active', i === on));
   try { history.replaceState(null, '', '#p' + (cur + 1)); } catch (e) {}
@@ -1445,7 +1502,7 @@ function syncUI() {
 function buildNav() {
   document.getElementById('segBar').innerHTML = slides.map((s, i) => {
     const w = (parseFloat(s.dataset.dur) / 60) * 100;
-    return `<div class="seg" style="width:${w}%;background:${s.dataset.color};" title="P.${i+1} ${s.dataset.title} (${s.dataset.dur} 分鐘 / 累計 ${s.dataset.cum} 分鐘)" onclick="goSlide(${i})"></div>`;
+    return `<div class="seg" style="width:${w}%;background:${s.dataset.color};" title="P.${i+1} ${s.dataset.title} (${+s.dataset.dur ? `${s.dataset.dur} 分鐘 / 累計 ${s.dataset.cum} 分鐘` : '附錄'})" onclick="goSlide(${i})"></div>`;
   }).join('');
   document.getElementById('dockSel').innerHTML = slides.map((s, i) => `<option value="${i}">P.${i+1} ${s.dataset.title}</option>`).join('');
   renderSidebar();
@@ -1457,7 +1514,7 @@ function renderSidebar() {
     const txt = `${i+1} ${s.dataset.chname} ${s.dataset.title}`.toLowerCase();
     if (q && !txt.includes(q)) return;
     if (s.dataset.chname !== last) { last = s.dataset.chname; html += `<div class="sb-ch"><span>${last}</span></div>`; }
-    html += `<button class="sb-item ${i===cur?'active':''}" data-i="${i}" onclick="goSlide(${i});if(window.innerWidth<=1060)document.getElementById('sidebar').classList.remove('mobile-open');"><span class="sb-p num">P.${i+1}</span><span>${s.dataset.title}</span><span class="sb-m num">${s.dataset.dur}m</span></button>`;
+    html += `<button class="sb-item ${i===cur?'active':''}" data-i="${i}" onclick="goSlide(${i});if(window.innerWidth<=1060)document.getElementById('sidebar').classList.remove('mobile-open');"><span class="sb-p num">P.${i+1}</span><span>${s.dataset.title}</span><span class="sb-m num">${+s.dataset.dur ? s.dataset.dur + 'm' : '附錄'}</span></button>`;
   });
   document.getElementById('sbList').innerHTML = html || `<div class="xs muted" style="padding:10px;">查無符合頁面</div>`;
 }
@@ -1483,7 +1540,7 @@ function renderOverview() {
     return `<button class="ov-tile ${i===cur?'current':''}" onclick="goSlide(${i});toggleOverview(false);">
       <div class="xs" style="color:${s.dataset.color};font-weight:800;">P.${i+1}｜${s.dataset.ch}</div>
       <div class="sm" style="font-weight:800;margin:2px 0;">${s.dataset.title}</div>
-      <div class="xs muted num">${s.dataset.dur} min（累計 ${s.dataset.cum} m）</div>
+      <div class="xs muted num">${+s.dataset.dur ? `${s.dataset.dur} min（累計 ${s.dataset.cum} m）` : '附錄'}</div>
     </button>`;
   }).join('');
 }
@@ -1832,7 +1889,7 @@ function setPci(k) {
   document.getElementById('pciOut').innerHTML = `<strong>處方重點：</strong>${m[5]}`;
 }
 
-/* ===== ★★★ CORE v3.1: 3-IN-1 CALCULATOR & INTERPRETER ★★★ ===== */
+/* ===== ★★★ CORE v3.2: 3-IN-1 CALCULATOR & INTERPRETER ★★★ ===== */
 function toggleFocus22() {
   const active = document.getElementById('slide22').classList.toggle('focus-mode');
   document.getElementById('focusBtn').textContent = active ? '✕ 退出專注模式 (Esc)' : '⤢ 全螢幕專注計算模式';
@@ -2002,10 +2059,25 @@ function calc4C() {
   const out = [];
   if (v.includes('1')) out.push('• 修正順從性 / 隨餐服用 / 考慮 BID→QD。');
   if (v.includes('2')) out.push('• 調回標準足量、排除誘導劑；低 TTR 轉 DOAC。');
-  if (v.includes('3')) out.push('• 針對競爭病因（血管狹窄/APS→Warfarin/CAT→LMWH）。');
+  if (v.includes('3')) out.push('• 針對競爭病因（血管狹窄；APS→Warfarin；癌症高凝狀態→會診腫瘤/血液科個案評估，合併 VTE 時多數可用 DOAC，見 P.29）。');
   if (v.includes('4')) out.push('• 確認無活動性 LAA 血栓後，跨科評估輔助性 LAAO（+續用 OAC）；<strong>Asundexian 禁用於 AF！</strong>');
   document.getElementById('c4Out').innerHTML = out.length ? out.join('<br>') : '勾選左側查核發現，即時產生建議處置方向。';
 }
+
+/* ===== 附錄 B：情境速查 ===== */
+const ACC = {
+  liver:['肝病：依 Child-Pugh 分級','<strong>A 級</strong>：四種 DOAC 皆可，免調量｜<strong>B 級</strong>：Apixaban、Dabigatran、Edoxaban 可謹慎使用，<strong>避開 Rivaroxaban</strong>｜<strong>C 級</strong>：證據不足，避免使用 DOAC。','2026 ACC 科學聲明共識建議。','同時評估血小板、凝血功能與靜脈曲張出血風險。'],
+  ckd:['CKD 4–5 / 透析','<strong>CKD 4</strong>：Apixaban 優先（FDA 5/2.5 mg BID；EMA 2.5 mg BID）。<strong>透析</strong>：非瓣膜性 AF 可考慮 Apixaban（僅 FDA 有劑量），<strong>避免 Dabigatran 與 Edoxaban</strong>。','資料有限，多為觀察性研究。','劑量依仿單，不自行再減；EMA 不建議 CrCl &lt;15 或透析使用 Apixaban。完整表格見 P.15。'],
+  frail:['衰弱高齡','新開始抗凝：<strong>Apixaban 優先</strong>。標準抗凝不適合者可考慮 Edoxaban 15 mg QD。<strong>已穩定使用 Warfarin 者，不要為換而換。</strong>','<strong>FRAIL-AF</strong>（N=1,330，≥75 歲）：由 VKA 換 NOAC，出血 <strong>HR 1.69</strong>（1.23–2.32），栓塞未減少（HR 1.26，0.60–2.61）。','FRAIL-AF 排除 GFR &lt;30 與瓣膜性 AF，不適用於新診斷、尚未用藥的病人。'],
+  obese:['BMI ≥40 與減重手術後','<strong>BMI ≥40</strong>：Rivaroxaban 或 Apixaban；Dabigatran、Edoxaban 資料不足，不建議。<strong>減重手術後</strong>：DOAC 吸收有疑慮，Warfarin 為合理替代。','2026 ACC 科學聲明共識建議。','減重術式會影響吸收部位，請與外科及藥師共同評估。'],
+  bleed:['既往出血 / 高出血風險','優先 <strong>Apixaban</strong>，或 Dabigatran 110 mg BID（有此劑量的地區）。消化道出血止血後 <strong>7–14 天</strong>可考慮重啟。','2026 ACC 科學聲明共識建議。','出血分數用於找出可修正因子與決定追蹤密度，<strong>不可單憑高分拒用抗凝</strong>。極高血栓風險者時機見 P.17。'],
+  cancer:['癌症相關 VTE','多數病人 <strong>DOAC 優於 LMWH</strong>，以 Apixaban 證據最強。Rivaroxaban、Edoxaban 避免用於泌尿、消化道管腔與婦科癌症；Dabigatran 無資料，不建議。','<strong>API-CAT</strong>：治療滿 6 個月後 Apixaban 2.5 mg BID 不劣於 5 mg；臨床相關出血 12.1% vs 15.6%。','CrCl &lt;30、高出血風險腫瘤、藥物交互作用、吸收不良或血小板低下時，考慮 LMWH。'],
+  stroke:['AF 合併急性缺血中風：何時開始 DOAC','輕度中風且影像穩定者，可於 <strong>4 天內</strong>開始。不建議對未經篩選的病人在 <strong>48 小時內</strong>常規抗凝。','<strong>CATALYST 統合分析</strong>（4 RCT，N=5,441）：≤4 天 vs ≥5 天，30 天主要終點 <strong>2.1% vs 3.0%</strong>（OR 0.70，0.50–0.98）；症狀性 ICH 皆 0.4%。','NIHSS 中位數僅 5 分，極嚴重中風、佔位性出血轉化或感染性心內膜炎不可外推。與 P.25 的 LAAO 試驗 CATALYST 同名但不同研究。'],
+  ich:['AF 合併 ICH：何時重啟','多數病人等待 <strong>4–8 週</strong>再評估重啟（AHA/ASA 2022 ICH 指引為 7–8 週）。疑似 CAA 者考慮 <strong>LAAO</strong>。','6 RCT 統合分析（N=798）：缺血中風 <strong>RR 0.20</strong>（0.06–0.72），復發 ICH <strong>RR 3.14</strong>（1.41–7.01）；90 天死亡無差異。','NNT 9 對 NNH 19，但樣本小、長期淨效益未定。前置評估與部位分層見 P.18。'],
+  abl:['AF 電燒成功後能否停藥','CHA₂DS₂-VASc <strong>≤3</strong>、維持竇性心律滿 <strong>1 年</strong>且無其他高風險條件者，停藥為合理選項。','<strong>ALONE-AF</strong>（N=840）：停藥 vs 續用，主要終點 0.3% vs 2.2%，主要由出血差異帶動。<strong>OCEAN</strong>（N=1,284）：Rivaroxaban 15 mg vs Aspirin，0.31 vs 0.66/100 人年，無顯著差異。','事件數很少，無法證明中風風險相等。高分或曾中風者不可外推；停藥後仍須監測復發。'],
+  scaf:['裝置偵測的亞臨床 AF','不常規抗凝，逐案共同決策。CHA₂DS₂-VASc <strong>&gt;4</strong> 時，效益較可能超過出血風險。','<strong>ARTESIA</strong>：Apixaban 較 Aspirin 減少約 1/3 中風/栓塞，但重大出血增加。<strong>NOAH-AFNET 6</strong>：療效無顯著差異，出血增加。','與心電圖確診的臨床 AF 不同，P.22 的分數門檻不可直接套用。']
+};
+function setAcc(k) { ['accT','accR','accE','accN'].forEach((id, i) => { document.getElementById(id).innerHTML = ACC[k][i]; }); }
 
 /* ===== INIT ===== */
 window.onload = function() {
@@ -2022,6 +2094,7 @@ window.onload = function() {
   calcBos();
   setLaao(1);
   setPltStep(1);
+  setAcc('liver');
   if (h) goSlide(+h[1] - 1, false);
   syncUI(); fitSlide();
   const dock = document.querySelector('.dock');
